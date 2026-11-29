@@ -130,7 +130,24 @@
 
 
 
-<div id="c1fd8306-3230-417e-9c9b-dd74e111c520" class="cell" data-execution_count="50">
+<p>This post contains a linearised, frequency-domain shallow-water model of an Adriatic-like basin on a staggered C-grid driven through the open boundary at Otranto. The governing equations, tidal constituents, and numerical discretisation are derived alongside the solver implementation. Simulations across constituents, bottom drag values, and forcing periods are shown, with comparisons against coastal observations, amphidromic points, and basin resonance.</p>
+<p><strong>todo</strong> <em>Refine the introduction</em></p>
+<p><strong>Links - lots of todos</strong></p>
+<ul>
+<li><a href="https://basics2022.github.io/bbooks-math-miscellanea/ch/pde/hyperbolic-1d-boundary-conditions.html">Boundary conditions in hyperbolic systems</a></li>
+<li><a href="https://basics2022.github.io/bbooks-math-miscellanea/ch/system-theory/modal-nonmodal-stability.html">Modal and non-modal linear stability</a> and classification of oscillators and noise amplifiers in fluid dynamics</li>
+</ul>
+<div id="fig-adriatic-sea-M2" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-adriatic-sea-M2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="https://basics2022.github.io/myblog/posts/tides/sections/adriatic-sea-M2.png" class="img-fluid quarto-figure quarto-figure-center figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-adriatic-sea-M2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Response of the model of the Adriatic sea to principal lunar semi-diurnal contribution <img src="https://latex.codecogs.com/png.latex?%5Crm%20M_2"> to tidal force.
+</figcaption>
+</figure>
+</div>
+<div id="c1fd8306-3230-417e-9c9b-dd74e111c520" class="cell" data-execution_count="62">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><span class="im" style="color: #00769E;
@@ -13024,7 +13041,7 @@ Summary
 
 </tr>
 
-<tr data-index="3" data-categories="c2hhbGxvdyUyMHdhdGVyJTIwZXF1YXRpb25zJTJDaHlwZXJib2xpYyUyMHByb2JsZW1zJTJDd2F2ZSUyMGVxdWF0aW9ucyUyQ2ZyZXF1ZW5jeSUyMHJlc3BvbnNlJTJDbm9uLWluZXJ0aWFsJTIwcmVmZXJlbmNlJTIwZnJhbWVzJTJDdGlkYWwlMjBmb3JjZXM=" data-listing-date-sort="1795820400000" data-listing-file-modified-sort="1795887559705" data-listing-date-modified-sort="1795887559000" data-listing-reading-time-sort="11" data-listing-word-count-sort="2188" data-listing-title-sort="Dynamics of a realistic basin" data-listing-filename-sort="dynamics-03-adriatic-sea.ipynb">
+<tr data-index="3" data-categories="c2hhbGxvdyUyMHdhdGVyJTIwZXF1YXRpb25zJTJDaHlwZXJib2xpYyUyMHByb2JsZW1zJTJDd2F2ZSUyMGVxdWF0aW9ucyUyQ2ZyZXF1ZW5jeSUyMHJlc3BvbnNlJTJDbm9uLWluZXJ0aWFsJTIwcmVmZXJlbmNlJTIwZnJhbWVzJTJDdGlkYWwlMjBmb3JjZXM=" data-listing-date-sort="1795820400000" data-listing-file-modified-sort="1795962502312" data-listing-date-modified-sort="1795962502000" data-listing-reading-time-sort="12" data-listing-word-count-sort="2291" data-listing-title-sort="Dynamics of a realistic basin" data-listing-filename-sort="dynamics-03-adriatic-sea.ipynb">
 <td>
 <span class="listing-section">4</span>
 </td>
@@ -13032,7 +13049,7 @@ Summary
 <a href="../../posts/tides/sections/dynamics-03-adriatic-sea.html" class="title listing-title">Dynamics of a realistic basin</a>
 </td>
 <td>
-<span class="listing-description">Dynamics of a model of the Adriatic sea.</span>
+<span class="listing-description">Frequency response of the an Adriatic-like sea to tidal forces using a frequency-domain shallow water solver on a staggered structured grid.</span>
 </td>
 
 </tr>
