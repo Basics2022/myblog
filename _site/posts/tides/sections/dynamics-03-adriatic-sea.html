@@ -412,7 +412,7 @@ window.Quarto = {
       <div>
       <div class="quarto-title-meta-heading">Modified</div>
       <div class="quarto-title-meta-contents">
-        <p class="date-modified">November 29, 2026</p>
+        <p class="date-modified">November 30, 2026</p>
       </div>
     </div>
       
@@ -552,9 +552,87 @@ Figure&nbsp;1: Response of the model of the Adriatic sea to principal lunar semi
 </section>
 <section id="boundary-conditions" class="level3" data-number="1.2">
 <h3 data-number="1.2" class="anchored" data-anchor-id="boundary-conditions"><span class="header-section-number">1.2</span> Boundary conditions</h3>
+<p>See <a href="https://basics2022.github.io/bbooks-math-miscellanea/ch/pde/hyperbolic-1d-boundary-conditions.html">Boundary conditions in hyperbolic systems</a> for some details, and links therein for some examples.</p>
 <p><strong>Coast.</strong> No-flux, <span class="math inline">\(\mathbf{u} \cdot \hat{\mathbf{n}} = 0\)</span>.</p>
-<p><strong>Flather radiation condition.</strong> …</p>
-<p>…</p>
+<p><strong>Flather radiation condition.</strong> Prescribe <span class="math inline">\(\zeta^\partial\)</span> on the boundary (or <span class="math inline">\(\zeta^{\rm g}\)</span> of a ghost cell), and evaluate <span class="math inline">\(u\)</span> using characteristics leaving the domain.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>1-dimensional shallow water equation
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math display">\[
+  \partial_t \begin{bmatrix} \zeta \\ u \end{bmatrix} + \partial_x \begin{bmatrix} \zeta_0 u \\ g \zeta \end{bmatrix} = \begin{bmatrix} 0 \\ f \end{bmatrix}
+\]</span></p>
+<p><span class="math display">\[
+  \partial_t \begin{bmatrix} \zeta \\ u \end{bmatrix} + \begin{bmatrix} \cdot &amp; \zeta_0 \\ g &amp; \cdot \end{bmatrix} \partial_x \begin{bmatrix} \zeta \\ u \end{bmatrix} = \begin{bmatrix} \partial_x \zeta_0 \, u \\ f \end{bmatrix}
+\]</span></p>
+<p>Eigenvalues are <span class="math inline">\(\lambda_{1,2} = \mp \sqrt{ g \zeta_0 } =: \mp c_0\)</span>. The matrices of the right and left eigenvectors are</p>
+<p><span class="math display">\[
+\mathbf{R} = \begin{bmatrix} \zeta_0 &amp; \zeta_0 \\ - c_0 &amp; c_0 \end{bmatrix}
+\quad , \quad
+\mathbf{L} = \frac{1}{2 \zeta_0 c_0} \begin{bmatrix} c_0 &amp; -\zeta_0 \\ c_0 &amp; \zeta_0 \end{bmatrix}
+\]</span></p>
+<p>and the characteristic variables are</p>
+<p><span class="math display">\[\mathbf{v} = \mathbf{L} \mathbf{u}
+\quad , \quad
+\begin{bmatrix} v_1 \\ v_2 \end{bmatrix} = \frac{1}{2 \zeta_0 c_0} \begin{bmatrix} c_0 \zeta - \zeta_0 u \\ c_0 \zeta + \zeta_0 u \end{bmatrix} \ .\]</span></p>
+<p>On characteristic lines, <span class="math inline">\(\dot{X}_{1,2} = \lambda_{1,2}\)</span>, the evolution of characteristic variables is governed by the ODEs</p>
+<p><span class="math display">\[\dot{V}_1 = \frac{1}{2 \zeta_0 c_0} \begin{bmatrix} c_0 &amp; - \zeta_0 \end{bmatrix} \begin{bmatrix} u \partial_x \zeta_0 \\ f \end{bmatrix}\]</span> <span class="math display">\[\dot{V}_2 = \frac{1}{2 \zeta_0 c_0} \begin{bmatrix} c_0 &amp;   \zeta_0 \end{bmatrix} \begin{bmatrix} u \partial_x \zeta_0 \\ f \end{bmatrix}\]</span></p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Flather boundary conditions for 1-dimensional shallow water equation
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>Right boundary of the domain.</strong> At the right boundary of the domain, the characteristic <span class="math inline">\(2\)</span> is leaving the domain.</p>
+<p><span class="math display">\[\frac{1}{2\zeta_0} \dot{\zeta} + \frac{1}{2 c_0} \dot{u} = \frac{1}{2 \zeta_0} \partial_x \zeta_0 \, u + \frac{1}{c_0} f \ .\]</span></p>
+<p>If the reaction term can be neglected, the value of the characteristic variable <span class="math inline">\(V_2\)</span> is constant on the characteristic line <span class="math inline">\(2\)</span>, and thus</p>
+<p><span class="math display">\[0 = \frac{\zeta^\partial - \zeta^i}{\zeta_0} + \frac{u^\partial - u^i}{c_0} \ ,\]</span></p>
+<p>and thus, if the height <span class="math inline">\(\zeta^\partial = \zeta^{\rm ext}\)</span> is prescribed, the non-reflective condition requires that</p>
+<p><span class="math display">\[u^\partial = u^i - \frac{c_0}{\zeta_0} \left( \zeta^{\rm ext} - \zeta^i \right) = u^i - \sqrt{\frac{g}{\zeta_0}} \left( \zeta^{\rm ext} - \zeta^i \right) \ .\]</span></p>
+<p><strong>Left boundary of the domain.</strong> The characteristc leaving the domain is the characteristic <span class="math inline">\(1\)</span>, with characteristic speed <span class="math inline">\(\lambda_1 = - c_0\)</span>. If the reaction term can be neglected, then the characteristic variable <span class="math inline">\(v_1\)</span> is constant along that characteristic line, and thus</p>
+<p><span class="math display">\[0 = \frac{\zeta^\partial - \zeta^i}{\zeta_0} - \frac{u^\partial - u^i}{c_0} \ .\]</span></p>
+<p>If the height <span class="math inline">\(\zeta^\partial = \zeta^{\rm ext}\)</span> is prescribed, the non-reflective condition requires that</p>
+<p><span class="math display">\[u^\partial = u^i + \frac{c_0}{\zeta_0} \left( \zeta^{\rm ext} - \zeta^i \right) = u^i + \sqrt{\frac{g}{\zeta_0}} \left( \zeta^{\rm ext} - \zeta^i \right) \ .\]</span></p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Flather boundary conditions for <span class="math inline">\(n\)</span>-dimensional shallow water equation
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<p>In <span class="math inline">\(n\)</span>-dimensional domain, the generalization of the boundary conditions for 1-dimensional domains immediately follows using the normal component of the velocity <span class="math inline">\(\mathbf{u} \cdot \hat{\mathbf{n}}\)</span>,</p>
+<p><span class="math display">\[\hat{\mathbf{n}} \cdot \left( \mathbf{u}^\partial - \mathbf{u}^{i} \right) = - \sqrt{\frac{g}{\zeta_0}} \left( \zeta^{\rm ext} - \zeta^i \right) \ .\]</span></p>
+<p>Thus, the boundary state in Flather non-reflective boundary conditions with prescribed <span class="math inline">\(\zeta^\partial\)</span> reads</p>
+<p><span class="math display">\[\left( \zeta^\partial, \mathbf{u}^\partial \right) = \left( \zeta^\partial, \mathbf{u}^i - \hat{\mathbf{n}} \sqrt{\frac{g}{\zeta_0}} \left( \zeta^\partial - \zeta^i \right) \right) \ ,\]</span></p>
+<p>without modifying tangential component of the velocity.</p>
+</div>
+</div>
+</div>
 </section>
 </section>
 <section id="numerical-methods" class="level2" data-number="2">
@@ -572,7 +650,7 @@ Figure&nbsp;1: Response of the model of the Adriatic sea to principal lunar semi
 <h5 class="anchored" data-anchor-id="continuity-equation">Continuity equation</h5>
 <p><span class="math display">\[0 = i \omega \hat{\zeta}_{i,j} \underbrace{ \Delta \widetilde{V}_{i,j} \cos \phi_{i,j} }_{\Delta V_{i,j}} - \left.\left( \zeta_0 \hat{u} \Delta S_{\theta} \right)\right|_{i-\frac{1}{2},j} + \left.\left( \zeta_0 \hat{u} \Delta S_{\theta} \right)\right|_{i+\frac{1}{2},j} - \left.\left( \zeta_0 \hat{v} \Delta S_{\phi} \right)\right|_{i,j-\frac{1}{2}} + \left.\left( \zeta_0 \hat{u} \Delta S_{\phi} \right)\right|_{i,j+\frac{1}{2}} \ ,\]</span></p>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -581,7 +659,7 @@ Figure&nbsp;1: Response of the model of the Adriatic sea to principal lunar semi
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>being</p>
 <ul>
@@ -615,7 +693,7 @@ Figure&nbsp;1: Response of the model of the Adriatic sea to principal lunar semi
 <section id="characteristics-of-the-hyperbolic-problem-and-flux-boundary-conditions-e.g.-for-finite-volume-methods" class="level3" data-number="2.2">
 <h3 data-number="2.2" class="anchored" data-anchor-id="characteristics-of-the-hyperbolic-problem-and-flux-boundary-conditions-e.g.-for-finite-volume-methods"><span class="header-section-number">2.2</span> Characteristics of the hyperbolic problem and flux boundary conditions (e.g.&nbsp;for Finite Volume Methods)</h3>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -624,7 +702,7 @@ Figure&nbsp;1: Response of the model of the Adriatic sea to principal lunar semi
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><strong>n-dimensional linearized shallow water equations.</strong></p>
 <p><span class="math display">\[\left\{ \begin{aligned}
@@ -658,7 +736,7 @@ Figure&nbsp;1: Response of the model of the Adriatic sea to principal lunar semi
 </div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -667,7 +745,7 @@ Figure&nbsp;1: Response of the model of the Adriatic sea to principal lunar semi
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><strong>todo</strong></p>
 <ul>
@@ -681,7 +759,7 @@ Figure&nbsp;1: Response of the model of the Adriatic sea to principal lunar semi
 </div>
 <p><strong>todo</strong> Complete the treatment of the boundary conditions of the problem, using all the results of hyperbolic problems, and <strong>characteristics</strong></p>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -690,14 +768,14 @@ Figure&nbsp;1: Response of the model of the Adriatic sea to principal lunar semi
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-4" class="callout-4-contents callout-collapse collapse show">
+<div id="callout-7" class="callout-7-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <p><strong>todo</strong></p>
 </div>
 </div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -706,7 +784,7 @@ Figure&nbsp;1: Response of the model of the Adriatic sea to principal lunar semi
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse show">
+<div id="callout-8" class="callout-8-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <p><strong>todo</strong></p>
 </div>
