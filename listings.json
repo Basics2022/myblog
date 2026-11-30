@@ -3,7 +3,6 @@
     "listing": "/posts/tides/index.html",
     "items": [
       "/posts/tides/sections/tides.html",
-      "/posts/tides/sections/incompressible-fluids-non-inertial-ref-frame.html",
       "/posts/tides/sections/dynamics-01-straight-channel.html",
       "/posts/tides/sections/dynamics-03-adriatic-sea.html"
     ]
@@ -11,7 +10,6 @@
   {
     "listing": "/index.html",
     "items": [
-      "/posts/tides/sections/incompressible-fluids-non-inertial-ref-frame.html",
       "/posts/tides/sections/dynamics-03-adriatic-sea.html",
       "/posts/tides/sections/dynamics-01-straight-channel.html",
       "/posts/tides/sections/tides.html",
