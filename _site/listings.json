@@ -4,12 +4,14 @@
     "items": [
       "/posts/tides/sections/tides.html",
       "/posts/tides/sections/dynamics-01-straight-channel.html",
-      "/posts/tides/sections/dynamics-03-adriatic-sea.html"
+      "/posts/tides/sections/dynamics-03-adriatic-sea.html",
+      "/posts/tides/sections/simplified-sun-earth-moon-model.html"
     ]
   },
   {
     "listing": "/index.html",
     "items": [
+      "/posts/tides/sections/simplified-sun-earth-moon-model.html",
       "/posts/tides/sections/dynamics-03-adriatic-sea.html",
       "/posts/tides/sections/dynamics-01-straight-channel.html",
       "/posts/tides/sections/tides.html",

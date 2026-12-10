@@ -97,5 +97,11 @@
   },
   "posts/tides/sections/incompressible-fluids-non-inertial-ref-frame.qmd": {
     "incompressible-fluids-non-inertial-ref-frame.html": "6d0c34cd"
+  },
+  "posts/tides/sections/tides-force-moon-sun.ipynb": {
+    "tides-force-moon-sun.html": "be048baf"
+  },
+  "posts/tides/sections/simplified-sun-earth-moon-model.ipynb": {
+    "simplified-sun-earth-moon-model.html": "5b6d0d16"
   }
 }
