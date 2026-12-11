@@ -867,6 +867,12 @@ $$\begin{aligned}
   + G \frac{M_s m_E}{m_E + m_M} \mathbf{f}(\mathbf{r}_E - \mathbf{r}_S) + G \frac{M_s m_M}{m_E + m_M} \mathbf{f}(\mathbf{r}_M - \mathbf{r}_S)
 \end{aligned}$$
 -->
+<p><span class="math display">\[\begin{aligned}
+  \ddot{\mathbf{r}}
+  &amp; = - G M_s \left\{ \mathbf{r} \cdot \nabla \mathbf{f}(\mathbf{R}) + \mathcal{O} \left( \left| \frac{\mathbf{r}}{\mathbf{R}} \right|^2 \frac{1}{|\mathbf{R}|^2} \right) \right\} - G ( m_M + m_E ) \mathbf{f}(\mathbf{r} ) = \\
+  &amp; = - \frac{ G m_{EM} }{r_{EM}^3} \mathbf{r} - G M_S \left\{ \frac{\mathbf{r}}{|\mathbf{R}|^3} - 3 \frac{(\mathbf{r} \cdot \mathbf{R}) \mathbf{R}}{|\mathbf{R}|^5} \right\} = \\
+  &amp; = - \frac{ G m_{EM} }{r_{EM}^3} r_{EM} \hat{\mathbf{r}} {\color{red} - \frac{G M_S r_{EM}}{r_c^3} \left\{ \hat{\mathbf{r}} - 3 ( \hat{\mathbf{r}} \cdot \hat{\mathbf{R}} ) \hat{\mathbf{R}} \right\} }
+\end{aligned}\]</span></p>
 <p>Comparing the leading contributions</p>
 <p><span class="math display">\[\begin{aligned}
   \mathbf{f}_1 &amp; = G m_{ME} \frac{\mathbf{r}}{|\mathbf{r}|^3} \sim G m_{ME} \frac{1}{r^2} \\
@@ -1038,6 +1044,24 @@ $$\begin{aligned}
 </div>
 <div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
+<p><span class="math display">\[ \ddot{\mathbf{r}} = - \frac{ G m_{EM} }{r_{EM}^3} r_{EM} \hat{\mathbf{r}} {\color{red} - \frac{G M_S r_{EM}}{r_c^3} \left\{ \hat{\mathbf{r}} - 3 ( \hat{\mathbf{r}} \cdot \hat{\mathbf{r}}_c ) \hat{\mathbf{r}}_c \right\} }\]</span></p>
+<p>and since <span class="math inline">\(\mathbf{a}_{E/c} = - \frac{R_0}{r_{EM}} \ddot{\mathbf{r}}\)</span>, <span class="math inline">\(\frac{r_0}{r_{EM}} = \frac{m_M}{m_{EM}}\)</span> it follows</p>
+</div>
+</div>
+</div>
+<p><span class="math display">\[ \mathbf{a}_{E/c} = \frac{ G m_{EM} }{r_{EM}^3} r_{0} \hat{\mathbf{r}} {\color{red} \ + \ \frac{G M_S r_{0}}{r_c^3} \left\{ \hat{\mathbf{r}} - 3 ( \hat{\mathbf{r}} \cdot \hat{\mathbf{r}}_c ) \hat{\mathbf{r}}_c \right\} }\]</span></p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span><strong>Old and wrong</strong> missing a contribution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
 <p><span class="math display">\[\begin{aligned}
   \ddot{\mathbf{r}}
   &amp; = - \frac{d^2}{dt^2} \left( r_{EM} \hat{\mathbf{r}}_0 \right) = \\
@@ -1050,7 +1074,7 @@ $$\begin{aligned}
 </div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1059,7 +1083,7 @@ $$\begin{aligned}
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>For small <span class="math inline">\(\tfrac{R_E}{r_{EM}}\)</span></p>
 <p><span class="math display">\[\begin{aligned}
