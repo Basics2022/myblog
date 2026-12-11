@@ -5,22 +5,14 @@
       "/posts/tides/sections/tides.html",
       "/posts/tides/sections/dynamics-01-straight-channel.html",
       "/posts/tides/sections/dynamics-03-adriatic-sea.html",
-      "/posts/tides/sections/simplified-sun-earth-moon-model.html"
-    ]
-  },
-  {
-    "listing": "/posts/tutoring-hs-math-physics/index.html",
-    "items": [
-      "/posts/tutoring-hs-math-physics/sessions/session-XX-calculus-crash-03.html",
-      "/posts/tutoring-hs-math-physics/sessions/session-XX-calculus-crash-02.html",
-      "/posts/tutoring-hs-math-physics/sessions/session-03-calculus-crash-01.html",
-      "/posts/tutoring-hs-math-physics/sessions/session-02.html",
-      "/posts/tutoring-hs-math-physics/sessions/session-01.html"
+      "/posts/tides/sections/simplified-sun-earth-moon-model.html",
+      "/posts/tides/sections/tidal-forces-in-sun-earth-moon-model.html"
     ]
   },
   {
     "listing": "/index.html",
     "items": [
+      "/posts/tides/sections/tidal-forces-in-sun-earth-moon-model.html",
       "/posts/tides/sections/simplified-sun-earth-moon-model.html",
       "/posts/tides/sections/dynamics-03-adriatic-sea.html",
       "/posts/tides/sections/dynamics-01-straight-channel.html",
@@ -44,6 +36,16 @@
       "/posts/hyperstatics-and-weak-form/index.html",
       "/posts/welcome-ipynb/index.html",
       "/posts/welcome/index.html"
+    ]
+  },
+  {
+    "listing": "/posts/tutoring-hs-math-physics/index.html",
+    "items": [
+      "/posts/tutoring-hs-math-physics/sessions/session-XX-calculus-crash-03.html",
+      "/posts/tutoring-hs-math-physics/sessions/session-XX-calculus-crash-02.html",
+      "/posts/tutoring-hs-math-physics/sessions/session-03-calculus-crash-01.html",
+      "/posts/tutoring-hs-math-physics/sessions/session-02.html",
+      "/posts/tutoring-hs-math-physics/sessions/session-01.html"
     ]
   }
 ]
