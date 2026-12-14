@@ -412,7 +412,7 @@ window.Quarto = {
       <div>
       <div class="quarto-title-meta-heading">Modified</div>
       <div class="quarto-title-meta-contents">
-        <p class="date-modified">November 30, 2026</p>
+        <p class="date-modified">December 14, 2026</p>
       </div>
     </div>
       
@@ -637,6 +637,30 @@ Figure&nbsp;1: Response of the model of the Adriatic sea to principal lunar semi
 </section>
 <section id="numerical-methods" class="level2" data-number="2">
 <h2 data-number="2" class="anchored" data-anchor-id="numerical-methods"><span class="header-section-number">2</span> Numerical methods</h2>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>References to Math notes
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<p>See notes about numerical methods for PDEs. Some references here to <a href="https://basics2022.github.io/bbooks-math-miscellanea/intro.html">Basics: Math (not so Basics)</a>.</p>
+<ul>
+<li><p><strong>PDEs</strong></p>
+<ul>
+<li><a href="https://basics2022.github.io/bbooks-math-miscellanea/ch/pde/hyperbolic.html">Hyperbolic problems</a></li>
+<li><a href="https://basics2022.github.io/bbooks-math-miscellanea/ch/pde/hyperbolic-1d-boundary-conditions.html">Boundary conditions in hyperbolic problems</a>: example on the P-sys: wall, non-reflective characteristic-based inflow/outflow, zero-gradient,…</li>
+</ul></li>
+<li><p><a href="https://basics2022.github.io/bbooks-math-miscellanea/ch/pde/fvm.html"><strong>Finite volume methods</strong></a>. This is just the introduction page to FVM (to be written yet). Have a look at the following sections, about FVM applied to 1-dimensional examples so far (need to put in the Jupyter Book the 2-dimensional examples now on the GDrive…)</p></li>
+</ul>
+</div>
+</div>
+</div>
 <section id="from-continuous-to-discrete-equations---fvmfdm" class="level3" data-number="2.1">
 <h3 data-number="2.1" class="anchored" data-anchor-id="from-continuous-to-discrete-equations---fvmfdm"><span class="header-section-number">2.1</span> From continuous to discrete equations - FVM/FDM</h3>
 <p>The solver implemented here can be interpreted both as a FV or a FD solver… The discrete counterpart of the continuous equations</p>
@@ -650,7 +674,7 @@ Figure&nbsp;1: Response of the model of the Adriatic sea to principal lunar semi
 <h5 class="anchored" data-anchor-id="continuity-equation">Continuity equation</h5>
 <p><span class="math display">\[0 = i \omega \hat{\zeta}_{i,j} \underbrace{ \Delta \widetilde{V}_{i,j} \cos \phi_{i,j} }_{\Delta V_{i,j}} - \left.\left( \zeta_0 \hat{u} \Delta S_{\theta} \right)\right|_{i-\frac{1}{2},j} + \left.\left( \zeta_0 \hat{u} \Delta S_{\theta} \right)\right|_{i+\frac{1}{2},j} - \left.\left( \zeta_0 \hat{v} \Delta S_{\phi} \right)\right|_{i,j-\frac{1}{2}} + \left.\left( \zeta_0 \hat{u} \Delta S_{\phi} \right)\right|_{i,j+\frac{1}{2}} \ ,\]</span></p>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -659,7 +683,7 @@ Figure&nbsp;1: Response of the model of the Adriatic sea to principal lunar semi
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>being</p>
 <ul>
@@ -693,7 +717,7 @@ Figure&nbsp;1: Response of the model of the Adriatic sea to principal lunar semi
 <section id="characteristics-of-the-hyperbolic-problem-and-flux-boundary-conditions-e.g.-for-finite-volume-methods" class="level3" data-number="2.2">
 <h3 data-number="2.2" class="anchored" data-anchor-id="characteristics-of-the-hyperbolic-problem-and-flux-boundary-conditions-e.g.-for-finite-volume-methods"><span class="header-section-number">2.2</span> Characteristics of the hyperbolic problem and flux boundary conditions (e.g.&nbsp;for Finite Volume Methods)</h3>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -702,7 +726,7 @@ Figure&nbsp;1: Response of the model of the Adriatic sea to principal lunar semi
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><strong>n-dimensional linearized shallow water equations.</strong></p>
 <p><span class="math display">\[\left\{ \begin{aligned}
@@ -736,7 +760,7 @@ Figure&nbsp;1: Response of the model of the Adriatic sea to principal lunar semi
 </div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -745,7 +769,7 @@ Figure&nbsp;1: Response of the model of the Adriatic sea to principal lunar semi
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><strong>todo</strong></p>
 <ul>
@@ -759,7 +783,7 @@ Figure&nbsp;1: Response of the model of the Adriatic sea to principal lunar semi
 </div>
 <p><strong>todo</strong> Complete the treatment of the boundary conditions of the problem, using all the results of hyperbolic problems, and <strong>characteristics</strong></p>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -768,14 +792,14 @@ Figure&nbsp;1: Response of the model of the Adriatic sea to principal lunar semi
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-7" class="callout-7-contents callout-collapse collapse show">
+<div id="callout-8" class="callout-8-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <p><strong>todo</strong></p>
 </div>
 </div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -784,7 +808,7 @@ Figure&nbsp;1: Response of the model of the Adriatic sea to principal lunar semi
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-8" class="callout-8-contents callout-collapse collapse show">
+<div id="callout-9" class="callout-9-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <p><strong>todo</strong></p>
 </div>
@@ -801,6 +825,7 @@ Figure&nbsp;1: Response of the model of the Adriatic sea to principal lunar semi
 </section>
 <section id="tidal-force" class="level3" data-number="2.3">
 <h3 data-number="2.3" class="anchored" data-anchor-id="tidal-force"><span class="header-section-number">2.3</span> Tidal force</h3>
+<p>For a more detailed discussion of the harmonics in the spectrum of tidal forces see the post <a href="../../../posts/tides/sections/tidal-forces-in-sun-earth-moon-model.html">Tidal force in a simplified Sun-Earth-Moon system</a>.</p>
 <ul>
 <li>Semi-diurnal (<span class="math inline">\(\approx 12\)</span> hours)
 <ul>
@@ -818,8 +843,8 @@ Figure&nbsp;1: Response of the model of the Adriatic sea to principal lunar semi
 </ul>
 <p><strong>todo</strong></p>
 <ul>
-<li>discuss the <strong>origin</strong> of these contributions</li>
-<li>discuss the <strong>magnitude</strong> of these contributions</li>
+<li>discuss the <strong>origin</strong> of these contributions: <strong>done</strong>, see <a href="../../../posts/tides/sections/tidal-forces-in-sun-earth-moon-model.html">Tidal force in a simplified Sun-Earth-Moon system</a></li>
+<li>discuss the <strong>magnitude</strong> of these contributions: <strong>done</strong>, see <a href="../../../posts/tides/sections/tidal-forces-in-sun-earth-moon-model.html">Tidal force in a simplified Sun-Earth-Moon system</a></li>
 <li>discuss <strong>beating</strong> between two oscillations with close frequencies</li>
 <li>real-world nuance: spring tides few days later (due to dissipation) after New and Full Moon</li>
 </ul>
