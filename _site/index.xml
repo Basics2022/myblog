@@ -24,29 +24,110 @@
 
 <p><strong>todo</strong> Introduction</p>
 <p>The hierarchical model with two circular orbits in the same plane seems to be able to show the origin of the main tidal force contributions, except for the term <img src="https://latex.codecogs.com/png.latex?%5Crm%20N_2"> due to the eccentricity of the elliptical orbit of the Moon.</p>
-<p><strong>1. Exact equations.</strong> Take an inertial frame and let <img src="https://latex.codecogs.com/png.latex?%5Cmathbf%20f(%5Cmathbf%20x)=%5Cmathbf%20x/%7C%5Cmathbf%20x%7C%5E3">. The three point-mass equations are the ones in your notebook:</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Exact equations of motion
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Take an inertial frame and let <img src="https://latex.codecogs.com/png.latex?%5Cmathbf%20f(%5Cmathbf%20x)=%5Cmathbf%20x/%7C%5Cmathbf%20x%7C%5E3">. The three point-mass equations are the ones in your notebook:</p>
 <p><img src="https://latex.codecogs.com/png.latex?%5Cddot%7B%5Cmathbf%20r%7D_E=-GM_S%5C,%5Cmathbf%20f(%5Cmathbf%20r_E-%5Cmathbf%20r_S)+Gm_M%5C,%5Cmathbf%20f(%5Cmathbf%20r_M-%5Cmathbf%20r_E),"> <img src="https://latex.codecogs.com/png.latex?%5Cddot%7B%5Cmathbf%20r%7D_M=-GM_S%5C,%5Cmathbf%20f(%5Cmathbf%20r_M-%5Cmathbf%20r_S)-Gm_E%5C,%5Cmathbf%20f(%5Cmathbf%20r_M-%5Cmathbf%20r_E),"> <img src="https://latex.codecogs.com/png.latex?%5Cddot%7B%5Cmathbf%20r%7D_S=Gm_E%5C,%5Cmathbf%20f(%5Cmathbf%20r_E-%5Cmathbf%20r_S)+Gm_M%5C,%5Cmathbf%20f(%5Cmathbf%20r_M-%5Cmathbf%20r_S)."></p>
 <p>Take P rigidly attached to the Earth, <img src="https://latex.codecogs.com/png.latex?%5Cmathbf%20r_P=%5Cmathbf%20r_E+%5Cboldsymbol%5Crho"> with <img src="https://latex.codecogs.com/png.latex?%7C%5Cboldsymbol%5Crho%7C=r_0"> (the Earth’s radius). The external gravitational acceleration at P, per unit mass, is</p>
 <p><img src="https://latex.codecogs.com/png.latex?%5Cmathbf%20g(P)=-GM_S%5C,%5Cmathbf%20f(%5Cmathbf%20r_P-%5Cmathbf%20r_S)-Gm_M%5C,%5Cmathbf%20f(%5Cmathbf%20r_P-%5Cmathbf%20r_M)."></p>
-<p><strong>2. Exact tidal acceleration.</strong> Go to the frame translating with the Earth’s centre, with origin at E and axes not rotating. The fictitious force is <img src="https://latex.codecogs.com/png.latex?-%5Cddot%7B%5Cmathbf%20r%7D_E">, and <img src="https://latex.codecogs.com/png.latex?%5Cddot%7B%5Cmathbf%20r%7D_E"> is known exactly from the first equation above. Write <img src="https://latex.codecogs.com/png.latex?%5Cmathbf%20D_X=%5Cmathbf%20r_X-%5Cmathbf%20r_E"> for the vector from the Earth’s centre to body X. Then</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Exact tidal acceleration
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Going to the frame translating with the Earth’s centre, with origin at E and axes not rotating, the fictitious force is <img src="https://latex.codecogs.com/png.latex?-%5Cddot%7B%5Cmathbf%20r%7D_E">, and <img src="https://latex.codecogs.com/png.latex?%5Cddot%7B%5Cmathbf%20r%7D_E"> is known exactly from the first equation above. Write <img src="https://latex.codecogs.com/png.latex?%5Cmathbf%20D_X=%5Cmathbf%20r_X-%5Cmathbf%20r_E"> for the vector from the Earth’s centre to body X. Then</p>
 <p><img src="https://latex.codecogs.com/png.latex?%5Cbegin%7Baligned%7D%0A%20%20%5Cmathbf%20g_%7B%5Crm%20tidal%7D(P)%0A%20%20&amp;%20=%20%5Cmathbf%20g(P)-%5Cddot%7B%5Cmathbf%20r%7D_E%20=%20%5C%5C%0A%20%20&amp;%20=%20%5Csum_%7BX=M,S%7D%20%5Cleft%5C%7B%20-GM_X%5C,%5Cmathbf%20f(%5Cmathbf%20r_P-%5Cmathbf%20r_X)%20+%20GM_X%5C,%5Cmathbf%20f(%5Cmathbf%20r_E-%5Cmathbf%20r_X)%5Cright%5C%7D%20=%20%5C%5C%0A%20%20&amp;%20=%20-%20%5Csum_%7BX=M,S%7D%20G%20M_X%20%5Cleft%5C%7B%20%5Cmathbf%20f(%5Cmathbf%20r_P-%5Cmathbf%20r_X)%20-%20%5Cmathbf%20f(%5Cmathbf%20r_E-%5Cmathbf%20r_X)%5Cright%5C%7D%20=%20%5C%5C%0A%20%20&amp;%20=%20-%20%5Csum_%7BX=M,S%7D%20G%20M_X%20%5Cleft%5C%7B%20%5Cmathbf%20f(%5Cmathbf%20r_P-%5Cmathbf%20r_E%20+%20%5Cmathbf%7Br%7D_E%20-%20%5Cmathbf%7Br%7D_X)%20-%20%5Cmathbf%20f(%5Cmathbf%20r_E-%5Cmathbf%20r_X)%5Cright%5C%7D%20=%20%5C%5C%0A%20%20&amp;%20=%20%5Csum_%7BX=M,S%7DGM_X%5CBig%5B%5Cmathbf%20f(%5Cmathbf%20D_X-%5Cboldsymbol%5Crho)-%5Cmathbf%20f(%5Cmathbf%20D_X)%5CBig%5D%20%5C%20,%0A%5Cend%7Baligned%7D"></p>
 <!--
 $$\boxed{\ \mathbf g_{\rm tidal}(P)=\mathbf g(P)-\ddot{\mathbf r}_E=\sum_{X=M,S}GM_X\Big[\mathbf f(\mathbf D_X-\boldsymbol\rho)-\mathbf f(\mathbf D_X)\Big]\ }$$
 -->
 <p>(with <img src="https://latex.codecogs.com/png.latex?M_X%5Cto%20m_M"> for the Moon). This is exact for point masses and a rigid Earth, and it needs only <img src="https://latex.codecogs.com/png.latex?%5Cmathbf%20D_M(t)"> and <img src="https://latex.codecogs.com/png.latex?%5Cmathbf%20D_S(t)">. Neither the barycentre <img src="https://latex.codecogs.com/png.latex?%5Cmathbf%20r_c"> nor <img src="https://latex.codecogs.com/png.latex?%5Cmathbf%20R"> appears yet.</p>
-<p><strong>3. Polynomial expansion in <img src="https://latex.codecogs.com/png.latex?%5Crho/D">.</strong> Expand about <img src="https://latex.codecogs.com/png.latex?%5Cmathbf%20D"> in powers of <img src="https://latex.codecogs.com/png.latex?%5Cboldsymbol%5Crho">:</p>
+<p><strong>Reamrk.</strong> The celestical mechanics enters the didal forces throguh the expressions of <img src="https://latex.codecogs.com/png.latex?%5Cmathbf%7BD%7D_X(t)">.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Polynomial expansion in <img src="https://latex.codecogs.com/png.latex?%5Crho/D_X">
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Expand about <img src="https://latex.codecogs.com/png.latex?%5Cmathbf%20D"> in powers of <img src="https://latex.codecogs.com/png.latex?%5Cboldsymbol%5Crho">:</p>
 <p><img src="https://latex.codecogs.com/png.latex?%5Cmathbf%20f(%5Cmathbf%20D-%5Cboldsymbol%5Crho)=%5Cmathbf%20f(%5Cmathbf%20D)-%5Crho_i%5Cpartial_i%5Cmathbf%20f+%5Ctfrac12%5Crho_i%5Crho_j%5Cpartial_%7Bij%7D%5Cmathbf%20f-%5Cdots"></p>
 <p>The zeroth-order terms cancel identically between the two brackets. This cancellation is the fictitious force doing its job, which is the reason for working in the Earth-centred frame. The next two orders, using your derivatives of <img src="https://latex.codecogs.com/png.latex?%5Cmathbf%20f">, are:</p>
 <p><img src="https://latex.codecogs.com/png.latex?%5Cmathbf%20g_X=%5Cunderbrace%7B%5Cfrac%7BGM_X%7D%7BD%5E3%7D%5CBig%5B3(%5Cboldsymbol%5Crho%5Ccdot%5Chat%7B%5Cmathbf%20D%7D)%5Chat%7B%5Cmathbf%20D%7D-%5Cboldsymbol%5Crho%5CBig%5D%7D_%7B%5Ctext%7Bquadrupole,%20%7D%5Csim%20GM_X%5Crho/D%5E3%7D+%5Cunderbrace%7B%5Cfrac%7B3GM_X%5Crho%5E2%7D%7B2D%5E4%7D%5CBig%5B5(%5Chat%7B%5Cboldsymbol%5Crho%7D%5Ccdot%5Chat%7B%5Cmathbf%20D%7D)%5E2%5Chat%7B%5Cmathbf%20D%7D-2(%5Chat%7B%5Cboldsymbol%5Crho%7D%5Ccdot%5Chat%7B%5Cmathbf%20D%7D)%5Chat%7B%5Cboldsymbol%5Crho%7D-%5Chat%7B%5Cmathbf%20D%7D%5CBig%5D%7D_%7B%5Ctext%7Boctupole,%20%7D%5Csim%20GM_X%5Crho%5E2/D%5E4%7D+%5Cmathcal%20O%5C!%5Cleft(%5Ctfrac%7B%5Crho%5E3%7D%7BD%5E5%7D%5Cright)."></p>
 <p>The expansion parameters are <img src="https://latex.codecogs.com/png.latex?%5Crho/D_M%5Csimeq1.7%5Ccdot10%5E%7B-2%7D"> and <img src="https://latex.codecogs.com/png.latex?%5Crho/D_S%5Csimeq4%5Ccdot10%5E%7B-5%7D">. The lunar octupole is therefore a few percent of the lunar quadrupole, and the solar octupole is utterly negligible.</p>
-<p><strong>4. Where the celestial mechanics enters.</strong> So far, no orbital model has been used. We now need <img src="https://latex.codecogs.com/png.latex?%5Cmathbf%20D_M(t)"> and <img src="https://latex.codecogs.com/png.latex?%5Cmathbf%20D_S(t)"> from the hierarchical model, using the relations in your notebook:</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Where the celestial mechanics enters
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>So far, no orbital model has been used. We now need <img src="https://latex.codecogs.com/png.latex?%5Cmathbf%20D_M(t)"> and <img src="https://latex.codecogs.com/png.latex?%5Cmathbf%20D_S(t)"> from the hierarchical model, using the relations in your notebook:</p>
 <ul>
 <li>Moon: <img src="https://latex.codecogs.com/png.latex?%5Cmathbf%20D_M=%5Cmathbf%20r">, the relative vector. At zeroth order it obeys <img src="https://latex.codecogs.com/png.latex?%5Cddot%7B%5Cmathbf%20r%7D=-Gm_%7BEM%7D%5Cmathbf%20r/%7C%5Cmathbf%20r%7C%5E3">, a Kepler ellipse.</li>
 <li>Sun: <img src="https://latex.codecogs.com/png.latex?%5Cmathbf%20D_S=-%5Cmathbf%20d_E=-%5Cmathbf%7Br%7D_c+%5Cfrac%7Bm_M%7D%7Bm_%7BEM%7D%7D%5Cmathbf%20r">, with <img src="https://latex.codecogs.com/png.latex?%5Cmathbf%7Br%7D_c"> on a Kepler ellipse around the Sun.</li>
 </ul>
+<p>Using the definition <img src="https://latex.codecogs.com/png.latex?%5Cmathbf%7BD%7D_s%20=%20-%20%5Cmathbf%7Br%7D_c%20+%20%5Cfrac%7Bm_M%7D%7Bm_%7BEM%7D%7D%20%5Cmathbf%7Br%7D">, the Sun quadrupole term</p>
+<p><img src="https://latex.codecogs.com/png.latex?GM_S%20%5Cleft%5B%20%5Cfrac%7B%203%20(%20%5Cboldsymbol%7B%5Crho%7D%20%5Ccdot%20%5Cmathbf%7BD%7D_S%20)%20%5Cmathbf%7BD%7D_S%20%7D%7B%7C%5Cmathbf%7BD%7D_S%7C%5E5%7D%20-%20%5Cfrac%7B%5Cboldsymbol%5Crho%7D%7B%7C%5Cmathbf%7BD%7D_S%7C%5E3%7D%20%5Cright%5D"></p>
+<p>can be further expanded in series, meant for “small” <img src="https://latex.codecogs.com/png.latex?%5Ctfrac%7B%5Cmathbf%7Br%7D%7D%7B%5Cmathbf%7Br%7D_c%7D">, as</p>
+<p><img src="https://latex.codecogs.com/png.latex?GM_S%20%5Cleft%5B%20%5Cfrac%7B%203%20(%20%5Cboldsymbol%7B%5Crho%7D%20%5Ccdot%20%5Cmathbf%7Br%7D_c%20)%20%5Cmathbf%7Br%7D_c%20%7D%7B%7C%5Cmathbf%7Br%7D_c%7C%5E5%7D%20-%20%5Cfrac%7B%5Cboldsymbol%5Crho%7D%7B%7C%5Cmathbf%7Br%7D_c%7C%5E3%7D%20%5Cright%5D%20+%20"></p>
+<p>with a leading term <img src="https://latex.codecogs.com/png.latex?%5Cmathcal%7BO%7D%5Cleft(%20%5Ctfrac%7B1%7D%7Br_c%5E2%7D%20%5Ctfrac%7B%5Crho%7D%7Br_c%7D%20%5Cright)">, and the higher-order terms <img src="https://latex.codecogs.com/png.latex?%5Cmathcal%7BO%7D%5Cleft(%20%20%5Ctfrac%7B1%7D%7Br_c%5E2%7D%20%5Cleft(%20%5Ctfrac%7B%5Crho%7D%7Br_c%7D%5Cright)%5En%20%5Cright)"></p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Old version, w/ some estimation of orders of magnitudes
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
 <p>The second line is where the <img src="https://latex.codecogs.com/png.latex?R_0"> term lives. In the exact tide it does not appear as a uniform force. It only shifts the Sun’s apparent position as seen from E, compared with <img src="https://latex.codecogs.com/png.latex?-%5Cmathbf%7Br%7D_c">:</p>
 <p><img src="https://latex.codecogs.com/png.latex?%5Cfrac%7BR_0%7D%7B%7C%5Cmathbf%7Br%7D_c%7C%7D%5Csimeq%5Cfrac%7B4.7%5Ccdot10%5E%7B6%7D%7D%7B1.5%5Ccdot10%5E%7B11%7D%7D%5Csimeq3%5Ccdot10%5E%7B-5%7D%5Cquad(%5Ctext%7Babout%20%7D6''%5Ctext%7B%20in%20direction%7D)."></p>
 <p>The solar tide is quadratic in the direction, so this changes it by about <img src="https://latex.codecogs.com/png.latex?10%5E%7B-4%7D"> of itself, monthly. That is roughly <img src="https://latex.codecogs.com/png.latex?10%5E%7B-11%7D%5C%20%5Cmathrm%7Bm/s%5E2%7D"> in absolute terms, which is negligible against the main constituents.</p>
+</div>
+</div>
+</div>
 <p><strong>todo</strong> <em>Uncomment</em> <!--
 $$\begin{aligned}
   \mathbf{g}_{\rm tidal}(P)
@@ -60,24 +141,31 @@ $$\begin{aligned}
 --></p>
 <section id="tidal-forces-from-the-moon-and-the-sun" class="level2" data-number="1">
 <h2 data-number="1" class="anchored" data-anchor-id="tidal-forces-from-the-moon-and-the-sun"><span class="header-section-number">1</span> Tidal forces from the Moon and the Sun</h2>
-<p><strong>Link</strong> <em>to Earth-Moon-Sun system post</em></p>
-<p>Removing the net-zero sum correction terms <img src="https://latex.codecogs.com/png.latex?%5Cboldsymbol%5Cdelta">, at first order the tidal forces are</p>
 <p><strong>Moon tidal force.</strong></p>
-<p><img src="https://latex.codecogs.com/png.latex?%5Cbegin%7Baligned%7D%0A%20%20%5Cmathbf%7Bg%7D_%7B%5Crm%20tidal,%20Moon%7D%0A%20%20=%20-%20%5Cfrac%7BG%20m_M%20R_E%7D%7Br_%7BEM%7D%5E3%7D%20%5Cleft(%20%5Chat%7B%5Cmathbf%7BR%7D%7D%20-%203%20%5Cleft(%20%5Chat%7B%5Cmathbf%7BR%7D%7D%20%5Ccdot%20%5Chat%7B%5Cmathbf%7Br%7D%7D_0%20%5Cright)%20%5Chat%7B%5Cmathbf%7Br%7D%7D_0%20%5Cright)%0A%5Cend%7Baligned%7D"></p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Cbegin%7Baligned%7D%0A%20%20%5Cmathbf%7Bg%7D_%7B%5Crm%20tidal,%20Moon%7D%0A%20%20=%20%5Cfrac%7B3%20G%20m_M%20R_E%7D%7Br_%7BEM%7D%5E3%7D%20%5Cleft(%20%5Cleft(%20%5Chat%7B%5Cmathbf%7BR%7D%7D%20%5Ccdot%20%5Chat%7B%5Cmathbf%7Br%7D%7D%20%5Cright)%20%5Chat%7B%5Cmathbf%7Br%7D%7D-%20%20%5Cfrac%7B1%7D%7B3%7D%20%5Chat%7B%5Cmathbf%7BR%7D%7D%20%20%5Cright)%0A%5Cend%7Baligned%7D"></p>
 <p><strong>Sun tidal force.</strong></p>
-<p><img src="https://latex.codecogs.com/png.latex?%5Cbegin%7Baligned%7D%0A%20%20%5Cmathbf%7Bg%7D_%7B%5Crm%20tidal,%20Sun%7D%0A%20%20&amp;%20=%20-%20%5Cfrac%7BG%20M_S%20R_E%7D%7Br_%7Bc%7D%5E3%7D%20%5Cleft(%20%5Chat%7B%5Cmathbf%7BR%7D%7D%20-%203%20%5Cleft(%20%5Chat%7B%5Cmathbf%7BR%7D%7D%20%5Ccdot%20%5Chat%7B%5Cmathbf%7Br%7D%7D_c%20%5Cright)%20%5Chat%7B%5Cmathbf%7Br%7D%7D_c%20%5Cright)%0A%5Cend%7Baligned%7D"></p>
-<section id="comparison-of-the-amplitudes-of-moon-and-sun-contributions" class="level3" data-number="1.1">
-<h3 data-number="1.1" class="anchored" data-anchor-id="comparison-of-the-amplitudes-of-moon-and-sun-contributions"><span class="header-section-number">1.1</span> Comparison of the amplitudes of Moon and Sun contributions</h3>
-<p>These two contributions can be formally written as</p>
-<p><img src="https://latex.codecogs.com/png.latex?%5Cmathbf%7Bg%7D_%7B%5Crm%20tidal,%20X%7D%20=%20%5Cunderbrace%7B%5Cfrac%7B3%20G%20M_X%20R_E%7D%7Br%5E3_X%7D%7D_%7B=:%20g_X%7D%20%5Cleft(%20(%20%5Chat%7B%5Cmathbf%7Br%7D%7D_X%20%5Ccdot%20%5Chat%7B%5Cmathbf%7BR%7D%7D%20)%20%5Chat%7B%5Cmathbf%7Br%7D%7D_X%20-%20%5Cfrac%7B1%7D%7B3%7D%20%5Chat%7B%5Cmathbf%7BR%7D%7D%20%5Cright)"></p>
-<p>so that the ratio of the factors modulating the contribution from the Sun and the Moon reads (<strong>todo</strong> <em>check these numbers</em>)</p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Cbegin%7Baligned%7D%0A%20%20%5Cmathbf%7Bg%7D_%7B%5Crm%20tidal,%20Sun%7D%0A%20%20&amp;%20=%20%5Cfrac%7B3%20G%20M_S%20R_E%7D%7Br_%7Bc%7D%5E3%7D%20%5Cleft(%20%5Cleft(%20%5Chat%7B%5Cmathbf%7BR%7D%7D%20%5Ccdot%20%5Chat%7B%5Cmathbf%7Br%7D%7D_c%20%5Cright)%20%5Chat%7B%5Cmathbf%7Br%7D%7D_c%20-%20%5Cfrac%7B1%7D%7B3%7D%20%5Cmathbf%7BR%7D%20%5Cright)%0A%5Cend%7Baligned%7D"></p>
+<!--
+### Comparison of the amplitudes of Moon and Sun contributions
+
+These two contributions can be formally written as
+
+$$\mathbf{g}_{\rm tidal, X} = \underbrace{\frac{3 G M_X R_E}{r^3_X}}_{=: g_X} \left( ( \hat{\mathbf{r}}_X \cdot \hat{\mathbf{R}} ) \hat{\mathbf{r}}_X - \frac{1}{3} \hat{\mathbf{R}} \right)$$
+
+so that 
+-->
+<p>The ratio of the factors modulating the contribution from the Sun and the Moon reads (<strong>todo</strong> <em>check these numbers</em>)</p>
 <p><img src="https://latex.codecogs.com/png.latex?%5Cfrac%7Bg_S%7D%7Bg_M%7D%20=%20%5Cfrac%7B7.58%20%5Ccdot%2010%5E%7B-7%7D%20%5C,%20%7B%5Crm%20m/s%5E2%7D%7D%7B1.65%20%5Ccdot%2010%5E%7B-6%7D%20%5C,%20%7B%5Crm%20m/s%5E2%7D%7D%20=%200.459"></p>
-</section>
-<section id="normal-component-of-the-tidal-force" class="level3" data-number="1.2">
-<h3 data-number="1.2" class="anchored" data-anchor-id="normal-component-of-the-tidal-force"><span class="header-section-number">1.2</span> Normal component of the tidal force</h3>
+<p>so that the radial components (projection <img src="https://latex.codecogs.com/png.latex?%5Chat%7B%5Cmathbf%7BR%7D%7D%20%5Ccdot">) of the tidal forces reads</p>
 <p><img src="https://latex.codecogs.com/png.latex?g_%7B%5Crm%20tidal,%20X,%20r%7D%20=%20%5Cunderbrace%7B%5Cfrac%7B3%20G%20M_X%20R_E%7D%7Br%5E3_X%7D%7D_%7B=:%20g_X%7D%20%5Cleft(%20(%20%5Chat%7B%5Cmathbf%7Br%7D%7D_X%20%5Ccdot%20%5Chat%7B%5Cmathbf%7BR%7D%7D%20)%5E2%20-%20%5Cfrac%7B1%7D%7B3%7D%20%5Cright)"></p>
-<p>and define <img src="https://latex.codecogs.com/png.latex?c%20=%20%5Chat%7B%5Cmathbf%7Br%7D%7D_X%20%5Ccdot%20%5Chat%7B%5Cmathbf%7BR%7D%7D">.</p>
-</section>
+<p>with <img src="https://latex.codecogs.com/png.latex?c%20:=%20%5Chat%7B%5Cmathbf%7Br%7D%7D_X%20%5Ccdot%20%5Chat%7B%5Cmathbf%7BR%7D%7D">.</p>
+<!--
+### Normal component of the tidal force
+
+$$g_{\rm tidal, X, r} = \underbrace{\frac{3 G M_X R_E}{r^3_X}}_{=: g_X} \left( ( \hat{\mathbf{r}}_X \cdot \hat{\mathbf{R}} )^2 - \frac{1}{3} \right)$$
+
+and define $c = \hat{\mathbf{r}}_X \cdot \hat{\mathbf{R}}$.
+-->
 </section>
 <section id="geometry-along-the-orbits" class="level2" data-number="2">
 <h2 data-number="2" class="anchored" data-anchor-id="geometry-along-the-orbits"><span class="header-section-number">2</span> Geometry along the orbits</h2>
@@ -16856,7 +16944,7 @@ Summary
 
 </tr>
 
-<tr data-index="4" data-categories="dGhyZWUtYm9keSUyMHByb2JsZW0lMkNjbGFzc2ljYWwlMjBtZWNoYW5pY3MlMkNjZWxlc3RpYWwlMjBtZWNoYW5pY3MlMkNncmF2aXRhdGlvbg==" data-listing-date-sort="1796943600000" data-listing-file-modified-sort="1797163970971" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1247" data-listing-title-sort="Tidal force in a simplified Sun-Earth-Moon system" data-listing-filename-sort="tidal-forces-in-sun-earth-moon-model.ipynb">
+<tr data-index="4" data-categories="dGhyZWUtYm9keSUyMHByb2JsZW0lMkNjbGFzc2ljYWwlMjBtZWNoYW5pY3MlMkNjZWxlc3RpYWwlMjBtZWNoYW5pY3MlMkNncmF2aXRhdGlvbg==" data-listing-date-sort="1796943600000" data-listing-file-modified-sort="1797236018267" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1362" data-listing-title-sort="Tidal force in a simplified Sun-Earth-Moon system" data-listing-filename-sort="tidal-forces-in-sun-earth-moon-model.ipynb">
 <td>
 <span class="listing-section">5</span>
 </td>
