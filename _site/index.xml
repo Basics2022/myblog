@@ -169,11 +169,2015 @@ and define $c = \hat{\mathbf{r}}_X \cdot \hat{\mathbf{R}}$.
 </section>
 <section id="geometry-along-the-orbits" class="level2" data-number="2">
 <h2 data-number="2" class="anchored" data-anchor-id="geometry-along-the-orbits"><span class="header-section-number">2</span> Geometry along the orbits</h2>
-<p><strong>todo</strong> <em>Check and add a picture</em></p>
+<div id="c28d814e-2f7e-4c0a-a599-58441bab1242" class="cell" data-execution_count="1">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">"""</span></span>
+<span id="cb1-2"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">Geometry of the tidal forcing: Earth with spin axis, equator, ecliptic, a point P</span></span>
+<span id="cb1-3"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">(latitude phi, local sidereal angle Theta) and a body X (Moon or Sun) on the ecliptic</span></span>
+<span id="cb1-4"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">at ecliptic longitude lambda.</span></span>
+<span id="cb1-5"></span>
+<span id="cb1-6"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">Left panel : 3D geometry in the equatorial frame (x -&gt; vernal equinox, z -&gt; celestial pole).</span></span>
+<span id="cb1-7"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">Right panel: the plane containing P, the centre of the Earth and the body X; it shows</span></span>
+<span id="cb1-8"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">             why c = x.n appears and how c^2 - 1/3 gives the radial tidal force.</span></span>
+<span id="cb1-9"></span>
+<span id="cb1-10"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">Usage in a Jupyter Book cell:</span></span>
+<span id="cb1-11"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">    from tidal_geometry_figure import tidal_geometry_figure</span></span>
+<span id="cb1-12"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">    fig = tidal_geometry_figure(eps_deg=23.44, lam_deg=50, phi_deg=35, Theta_deg=70)</span></span>
+<span id="cb1-13"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">"""</span></span>
+<span id="cb1-14"><span class="im" style="color: #00769E;
+background-color: null;
+font-style: inherit;">import</span> numpy <span class="im" style="color: #00769E;
+background-color: null;
+font-style: inherit;">as</span> np</span>
+<span id="cb1-15"><span class="im" style="color: #00769E;
+background-color: null;
+font-style: inherit;">import</span> matplotlib.pyplot <span class="im" style="color: #00769E;
+background-color: null;
+font-style: inherit;">as</span> plt</span>
+<span id="cb1-16"><span class="im" style="color: #00769E;
+background-color: null;
+font-style: inherit;">from</span> matplotlib.patches <span class="im" style="color: #00769E;
+background-color: null;
+font-style: inherit;">import</span> Circle, FancyArrowPatch</span>
+<span id="cb1-17"></span>
+<span id="cb1-18"></span>
+<span id="cb1-19"><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">def</span> _arc(u, v, r<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.0</span>, n<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">60</span>):</span>
+<span id="cb1-20">    <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">"""Great-circle arc from direction u to direction v (unit vectors), radius r."""</span></span>
+<span id="cb1-21">    u <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> u <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> np.linalg.norm(u)</span>
+<span id="cb1-22">    v <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> v <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> np.linalg.norm(v)</span>
+<span id="cb1-23">    ang <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> np.arccos(np.clip(u <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">@</span> v, <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>))</span>
+<span id="cb1-24">    <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">if</span> ang <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">&lt;</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1e-9</span>:</span>
+<span id="cb1-25">        <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">return</span> r <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> np.tile(u, (n, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>))</span>
+<span id="cb1-26">    t <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> np.linspace(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>, n)[:, <span class="va" style="color: #111111;
+background-color: null;
+font-style: inherit;">None</span>]</span>
+<span id="cb1-27">    w <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> (np.sin((<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> t) <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> ang) <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> u <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> np.sin(t <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> ang) <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> v) <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> np.sin(ang)</span>
+<span id="cb1-28">    <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">return</span> r <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> w</span>
+<span id="cb1-29"></span>
+<span id="cb1-30"></span>
+<span id="cb1-31"><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">def</span> tidal_geometry_figure(eps_deg<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">23.44</span>, lam_deg<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">50.0</span>, phi_deg<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">35.0</span>, Theta_deg<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">70.0</span>,</span>
+<span id="cb1-32">                          savepath<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="va" style="color: #111111;
+background-color: null;
+font-style: inherit;">None</span>, figsize<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">13</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">6.2</span>)):</span>
+<span id="cb1-33">    eps, lam, phi, Th <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> np.radians([eps_deg, lam_deg, phi_deg, Theta_deg])</span>
+<span id="cb1-34"></span>
+<span id="cb1-35">    <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># ---- vectors in the equatorial frame (x: vernal equinox, z: celestial pole) ----</span></span>
+<span id="cb1-36">    ex <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> np.array([<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.0</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.0</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.0</span>])</span>
+<span id="cb1-37">    ez <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> np.array([<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.0</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.0</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.0</span>])</span>
+<span id="cb1-38">    e_perp <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> np.array([<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.0</span>, np.cos(eps), np.sin(eps)])           <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># in the ecliptic, orthogonal to ex</span></span>
+<span id="cb1-39">    xhat <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> np.array([np.cos(lam), np.sin(lam) <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> np.cos(eps), np.sin(lam) <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> np.sin(eps)])</span>
+<span id="cb1-40">    nhat <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> np.array([np.cos(phi) <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> np.cos(Th), np.cos(phi) <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> np.sin(Th), np.sin(phi)])</span>
+<span id="cb1-41">    c <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> xhat <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">@</span> nhat</span>
+<span id="cb1-42"></span>
+<span id="cb1-43">    <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># check against the formula  c = cos(phi)[C cos(Th-lam) + S cos(Th+lam)] + sin(phi) sin(eps) sin(lam)</span></span>
+<span id="cb1-44">    C, S <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> np.cos(eps <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>) <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">**</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>, np.sin(eps <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>) <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">**</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span></span>
+<span id="cb1-45">    c_formula <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> (np.cos(phi) <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> (C <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> np.cos(Th <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> lam) <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> S <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> np.cos(Th <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> lam))</span>
+<span id="cb1-46">                 <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> np.sin(phi) <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> np.sin(eps) <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> np.sin(lam))</span>
+<span id="cb1-47">    <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">assert</span> np.isclose(c, c_formula)</span>
+<span id="cb1-48"></span>
+<span id="cb1-49">    fig <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> plt.figure(figsize<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span>figsize)</span>
+<span id="cb1-50"></span>
+<span id="cb1-51">    <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># =====================================================================</span></span>
+<span id="cb1-52">    <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># Left: 3D</span></span>
+<span id="cb1-53">    <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># =====================================================================</span></span>
+<span id="cb1-54">    ax <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> fig.add_subplot(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>, projection<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"3d"</span>)</span>
+<span id="cb1-55">    R_ring <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.7</span></span>
+<span id="cb1-56">    t <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> np.linspace(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> np.pi, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">200</span>)</span>
+<span id="cb1-57"></span>
+<span id="cb1-58">    <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># Earth</span></span>
+<span id="cb1-59">    u, v <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> np.meshgrid(np.linspace(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> np.pi, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">40</span>), np.linspace(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>, np.pi, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">20</span>))</span>
+<span id="cb1-60">    ax.plot_surface(np.cos(u) <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> np.sin(v), np.sin(u) <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> np.sin(v), np.cos(v),</span>
+<span id="cb1-61">                    color<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#9ec5f4"</span>, alpha<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.25</span>, linewidth<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>, shade<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="va" style="color: #111111;
+background-color: null;
+font-style: inherit;">True</span>)</span>
+<span id="cb1-62"></span>
+<span id="cb1-63">    <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># equatorial plane ring and ecliptic ring</span></span>
+<span id="cb1-64">    eq <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> R_ring <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> np.column_stack([np.cos(t), np.sin(t), <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> t])</span>
+<span id="cb1-65">    ec <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> R_ring <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> (np.outer(np.cos(t), ex) <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> np.outer(np.sin(t), e_perp))</span>
+<span id="cb1-66">    ax.plot(<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span>eq.T, color<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#2563eb"</span>, lw<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.3</span>)</span>
+<span id="cb1-67">    ax.plot(<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span>ec.T, color<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#d97706"</span>, lw<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.3</span>)</span>
+<span id="cb1-68">    ax.text(<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span>(<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.05</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> R_ring <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> np.array([<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.35</span>, <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.0</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.0</span>])), <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"celestial equator"</span>, color<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#2563eb"</span>, fontsize<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">9</span>)</span>
+<span id="cb1-69">    ax.text(<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span>(<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.05</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> R_ring <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> (<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.75</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> ex <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.6</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> e_perp)), <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"ecliptic"</span>, color<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#d97706"</span>, fontsize<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">9</span>)</span>
+<span id="cb1-70"></span>
+<span id="cb1-71">    <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># spin axis</span></span>
+<span id="cb1-72">    ax.plot([<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>], [<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>], [<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.5</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.9</span>], color<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"k"</span>, lw<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.5</span>)</span>
+<span id="cb1-73">    ax.text(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2.0</span>, <span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">r"spin axis </span><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">(</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">$</span><span class="er" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">\</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">hat{</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">\m</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">athbf{z}}</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">$</span><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">)</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"</span>, ha<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"center"</span>, fontsize<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">9</span>)</span>
+<span id="cb1-74"></span>
+<span id="cb1-75">    <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># vernal equinox direction</span></span>
+<span id="cb1-76">    ax.quiver(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>, <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span>(R_ring <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> ex), color<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#6b7280"</span>, arrow_length_ratio<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.07</span>, lw<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.2</span>)</span>
+<span id="cb1-77">    ax.text(<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span>(<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.12</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> R_ring <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> ex), <span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">r"</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">$</span><span class="er" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">\</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">gamma</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">$</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;"> </span><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">(</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">vernal equinox</span><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">)</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"</span>, color<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#6b7280"</span>, fontsize<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">9</span>)</span>
+<span id="cb1-78"></span>
+<span id="cb1-79">    <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># body X on the ecliptic, with the line through the Earth (antipode too)</span></span>
+<span id="cb1-80">    ax.plot(<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span>np.column_stack([<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span>R_ring <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> xhat, R_ring <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> xhat]), color<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#dc2626"</span>, lw<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.2</span>, ls<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"--"</span>)</span>
+<span id="cb1-81">    ax.quiver(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>, <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span>(R_ring <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> xhat), color<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#dc2626"</span>, arrow_length_ratio<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.07</span>, lw<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>)</span>
+<span id="cb1-82">    ax.scatter(<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span>(R_ring <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> xhat), color<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#dc2626"</span>, s<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">60</span>)</span>
+<span id="cb1-83">    ax.text(<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span>(<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.12</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> R_ring <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> xhat), <span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">r"body X: </span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">$</span><span class="er" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">\</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">hat{</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">\m</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">athbf{x}}</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">$</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"</span>, color<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#dc2626"</span>, fontsize<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">10</span>)</span>
+<span id="cb1-84"></span>
+<span id="cb1-85">    <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># ecliptic longitude arc (lambda)</span></span>
+<span id="cb1-86">    arc_l <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.6</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> (np.outer(np.cos(np.linspace(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>, lam, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">40</span>)), ex) <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> np.outer(np.sin(np.linspace(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>, lam, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">40</span>)), e_perp))</span>
+<span id="cb1-87">    ax.plot(<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span>arc_l.T, color<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#d97706"</span>, lw<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>)</span>
+<span id="cb1-88">    ax.text(<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span>(<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.82</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> (np.cos(lam <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>) <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> ex <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> np.sin(lam <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>) <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> e_perp) <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> np.array([<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>, <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.12</span>])), <span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">r"</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">$</span><span class="er" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">\</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">lambda</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">$</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"</span>, color<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#d97706"</span>, fontsize<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">11</span>)</span>
+<span id="cb1-89"></span>
+<span id="cb1-90">    <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># point P, meridian, Theta and phi arcs</span></span>
+<span id="cb1-91">    ax.quiver(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>, <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span>(<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.35</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> nhat), color<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#059669"</span>, arrow_length_ratio<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.1</span>, lw<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>)</span>
+<span id="cb1-92">    ax.scatter(<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span>nhat, color<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#059669"</span>, s<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">60</span>, depthshade<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="va" style="color: #111111;
+background-color: null;
+font-style: inherit;">False</span>)</span>
+<span id="cb1-93">    ax.text(<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span>(<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.42</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> nhat), <span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">r"P: </span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">$</span><span class="er" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">\</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">hat{</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">\m</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">athbf{n}}</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">$</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"</span>, color<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#059669"</span>, fontsize<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">10</span>)</span>
+<span id="cb1-94">    foot <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> np.array([np.cos(Th), np.sin(Th), <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.0</span>])</span>
+<span id="cb1-95">    ax.plot(<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span>np.column_stack([foot, nhat]), color<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#059669"</span>, lw<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.2</span>, ls<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">":"</span>)</span>
+<span id="cb1-96">    ax.plot(<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span>np.column_stack([np.zeros(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span>), foot]), color<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#059669"</span>, lw<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.8</span>, ls<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">":"</span>)</span>
+<span id="cb1-97">    arc_T <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> np.column_stack([<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.55</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> np.cos(np.linspace(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>, Th, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">40</span>)), <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.55</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> np.sin(np.linspace(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>, Th, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">40</span>)), <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> np.linspace(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>, Th, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">40</span>)])</span>
+<span id="cb1-98">    ax.plot(<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span>arc_T.T, color<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#2563eb"</span>, lw<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>)</span>
+<span id="cb1-99">    ax.text(<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span>(<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.40</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> np.array([np.cos(Th <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>), np.sin(Th <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>), <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>]) <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> np.array([<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.08</span>])), <span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">r"</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">$</span><span class="er" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">\</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">Theta</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">$</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"</span>, color<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#2563eb"</span>, fontsize<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">11</span>)</span>
+<span id="cb1-100">    arc_p <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> _arc(foot, nhat, r<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.5</span>)</span>
+<span id="cb1-101">    ax.plot(<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span>arc_p.T, color<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#059669"</span>, lw<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>)</span>
+<span id="cb1-102">    ax.text(<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span>(<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.68</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> (foot <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> nhat) <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> np.linalg.norm(foot <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> nhat)), <span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">r"</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">$</span><span class="ch" style="color: #20794D;
+background-color: null;
+font-style: inherit;">\v</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">arphi</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">$</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"</span>, color<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#059669"</span>, fontsize<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">11</span>)</span>
+<span id="cb1-103"></span>
+<span id="cb1-104">    <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># angle between n and x (zenith distance of the body)</span></span>
+<span id="cb1-105">    arc_z <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> _arc(nhat, xhat, r<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.0</span>)</span>
+<span id="cb1-106">    ax.plot(<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span>arc_z.T, color<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#7c3aed"</span>, lw<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2.2</span>)</span>
+<span id="cb1-107">    mid <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> arc_z[<span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">len</span>(arc_z) <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">//</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>]</span>
+<span id="cb1-108">    ax.text(<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span>(<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.12</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> mid), <span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">r"</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">$</span><span class="er" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">\</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">zeta</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">$</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"</span>, color<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#7c3aed"</span>, fontsize<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">11</span>)</span>
+<span id="cb1-109"></span>
+<span id="cb1-110">    ax.set_xlim(<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.5</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.5</span>)<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">;</span> ax.set_ylim(<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.5</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.5</span>)<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">;</span> ax.set_zlim(<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.5</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.8</span>)</span>
+<span id="cb1-111">    ax.set_box_aspect((<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.1</span>))</span>
+<span id="cb1-112">    ax.set_axis_off()</span>
+<span id="cb1-113">    ax.view_init(elev<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">22</span>, azim<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=-</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">58</span>)</span>
+<span id="cb1-114">    ax.set_title(<span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">r"Geometry: </span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">$</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">c=</span><span class="er" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">\</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">hat{</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">\m</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">athbf{x}}</span><span class="er" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">\</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">cdot</span><span class="er" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">\</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">hat{</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">\m</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">athbf{n}}=</span><span class="er" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">\</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">cos</span><span class="er" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">\</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">zeta</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">$</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"</span>, fontsize<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">11</span>)</span>
+<span id="cb1-115"></span>
+<span id="cb1-116">    <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># =====================================================================</span></span>
+<span id="cb1-117">    <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># Right: plane (n, x) and the tidal acceleration</span></span>
+<span id="cb1-118">    <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># =====================================================================</span></span>
+<span id="cb1-119">    ax2 <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> fig.add_subplot(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>)</span>
+<span id="cb1-120">    s <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> np.sqrt(<span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">max</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> c<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">**</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.0</span>))</span>
+<span id="cb1-121">    <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># basis in this plane: e1 = n (outward radial at P), e2 = tangent towards the body</span></span>
+<span id="cb1-122">    <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># then x = c e1 + s e2</span></span>
+<span id="cb1-123">    ax2.add_patch(Circle((<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>), <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.0</span>, fc<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#dbeafe"</span>, ec<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#2563eb"</span>, lw<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.5</span>))</span>
+<span id="cb1-124">    <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># P at the top, i.e. n along +y, tangent e2 along +x</span></span>
+<span id="cb1-125">    nh <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> np.array([<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.0</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.0</span>])<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">;</span> th <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> np.array([<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.0</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.0</span>])</span>
+<span id="cb1-126">    xh <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> c <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> nh <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> s <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> th</span>
+<span id="cb1-127">    Pp <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> nh</span>
+<span id="cb1-128">    ax2.plot(<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span>np.column_stack([<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2.3</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> xh, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2.3</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> xh]), color<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#dc2626"</span>, ls<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"--"</span>, lw<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.2</span>)</span>
+<span id="cb1-129">    ax2.annotate(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">""</span>, xy<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.9</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> xh, xytext<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>), arrowprops<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">dict</span>(arrowstyle<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"-|&gt;"</span>, color<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#dc2626"</span>, lw<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>))</span>
+<span id="cb1-130">    ax2.text(<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span>(<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.9</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> xh <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> np.array([<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.1</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.05</span>])), <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"towards body X"</span>, color<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#dc2626"</span>, fontsize<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">10</span>)</span>
+<span id="cb1-131">    ax2.annotate(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">""</span>, xy<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.5</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> nh, xytext<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>), arrowprops<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">dict</span>(arrowstyle<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"-|&gt;"</span>, color<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#059669"</span>, lw<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>))</span>
+<span id="cb1-132">    ax2.text(<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.08</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.35</span>, <span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">r"</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">$</span><span class="er" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">\</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">hat{</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">\m</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">athbf{n}}</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">$</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;"> </span><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">(</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">P, local vertical</span><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">)</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"</span>, color<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#059669"</span>, fontsize<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">10</span>, ha<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"right"</span>)</span>
+<span id="cb1-133">    ax2.scatter(<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span>Pp, color<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#059669"</span>, zorder<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">5</span>)</span>
+<span id="cb1-134"></span>
+<span id="cb1-135">    <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># zeta arc</span></span>
+<span id="cb1-136">    zeta <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> np.arccos(np.clip(c, <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>))</span>
+<span id="cb1-137">    tt <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> np.linspace(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>, zeta, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">40</span>)</span>
+<span id="cb1-138">    ax2.plot(<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.45</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> np.sin(tt), <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.45</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> np.cos(tt), color<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#7c3aed"</span>, lw<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>)</span>
+<span id="cb1-139">    ax2.text(<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.55</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> np.sin(zeta <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>) <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.03</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.55</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> np.cos(zeta <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>), <span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">r"</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">$</span><span class="er" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">\</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">zeta</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">$</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"</span>, color<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#7c3aed"</span>, fontsize<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">12</span>)</span>
+<span id="cb1-140"></span>
+<span id="cb1-141">    <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># tidal acceleration at P (units of g_X (a/R)^3 / 3):  3c x - n  -&gt;  radial (3c^2-1), horizontal 3 c s</span></span>
+<span id="cb1-142">    g_rad, g_hor <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> c<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">**</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> c <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> s</span>
+<span id="cb1-143">    sc <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.45</span></span>
+<span id="cb1-144">    gv <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> sc <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> (g_rad <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> nh <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> g_hor <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> th)</span>
+<span id="cb1-145">    ax2.annotate(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">""</span>, xy<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span>Pp <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> gv, xytext<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span>Pp, arrowprops<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">dict</span>(arrowstyle<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"-|&gt;"</span>, color<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"k"</span>, lw<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2.2</span>))</span>
+<span id="cb1-146">    ax2.annotate(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">""</span>, xy<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span>Pp <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> sc <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> g_rad <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> nh <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> np.array([<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.07</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>]), xytext<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span>Pp <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> np.array([<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.07</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>]), arrowprops<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">dict</span>(arrowstyle<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"-|&gt;"</span>, color<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#059669"</span>, lw<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.5</span>, ls<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"--"</span>))</span>
+<span id="cb1-147">    ax2.annotate(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">""</span>, xy<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span>Pp <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> sc <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> g_hor <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> th, xytext<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span>Pp, arrowprops<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">dict</span>(arrowstyle<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"-|&gt;"</span>, color<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#7c3aed"</span>, lw<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.5</span>, ls<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"--"</span>))</span>
+<span id="cb1-148">    ax2.text(<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.95</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2.05</span>, <span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">r"</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">$\m</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">athbf{g}_{</span><span class="ch" style="color: #20794D;
+background-color: null;
+font-style: inherit;">\r</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">m tidal}</span><span class="er" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">\</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">propto 3c</span><span class="ch" style="color: #20794D;
+background-color: null;
+font-style: inherit;">\,</span><span class="er" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">\</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">hat{</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">\m</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">athbf{x}}-</span><span class="er" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">\</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">hat{</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">\m</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">athbf{n}}</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">$</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;"> </span><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">(</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">black</span><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">)</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">,  radial and horizontal parts dashed"</span>, fontsize<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">10</span>)</span>
+<span id="cb1-149"></span>
+<span id="cb1-150">    txt <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> (<span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">rf"</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">$</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">c=</span><span class="er" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">\</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">cos</span><span class="er" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">\</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">zeta=</span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">{</span>c<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:+.3f}</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">$</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"</span><span class="ch" style="color: #20794D;
+background-color: null;
+font-style: inherit;">\n</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"</span></span>
+<span id="cb1-151">           <span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">rf"radial: </span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">$</span><span class="er" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">\</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">propto 3c</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">^</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">2-1 = 3</span><span class="ch" style="color: #20794D;
+background-color: null;
+font-style: inherit;">\,</span><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">(</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">c</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">^</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">2-</span><span class="ch" style="color: #20794D;
+background-color: null;
+font-style: inherit;">\f</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">rac</span><span class="ch" style="color: #20794D;
+background-color: null;
+font-style: inherit;">{{</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">1</span><span class="ch" style="color: #20794D;
+background-color: null;
+font-style: inherit;">}}{{</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">3</span><span class="ch" style="color: #20794D;
+background-color: null;
+font-style: inherit;">}}</span><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">)</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">=</span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">{</span>g_rad<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:+.3f}</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">$</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"</span><span class="ch" style="color: #20794D;
+background-color: null;
+font-style: inherit;">\n</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"</span></span>
+<span id="cb1-152">           <span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">rf"horizontal: </span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">$</span><span class="er" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">\</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">propto 3c</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">\s</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">in</span><span class="er" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">\</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">zeta=</span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">{</span>g_hor<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:+.3f}</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">$</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"</span>)</span>
+<span id="cb1-153">    ax2.text(<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.9</span>, <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.9</span>, txt, fontsize<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">10</span>, va<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"bottom"</span>)</span>
+<span id="cb1-154"></span>
+<span id="cb1-155">    ax2.set_xlim(<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2.0</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2.8</span>)<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">;</span> ax2.set_ylim(<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2.0</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2.3</span>)</span>
+<span id="cb1-156">    ax2.set_aspect(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"equal"</span>)<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">;</span> ax2.axis(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"off"</span>)</span>
+<span id="cb1-157">    ax2.set_title(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Plane through the Earth's centre, P and the body"</span>, fontsize<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">11</span>)</span>
+<span id="cb1-158"></span>
+<span id="cb1-159">    fig.suptitle(<span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">rf"</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">$</span><span class="ch" style="color: #20794D;
+background-color: null;
+font-style: inherit;">\v</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">arepsilon=</span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">{</span>eps_deg<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:.2f}</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">^</span><span class="er" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">\</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">circ,</span><span class="ch" style="color: #20794D;
+background-color: null;
+font-style: inherit;">\ </span><span class="er" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">\</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">lambda=</span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">{</span>lam_deg<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:.0f}</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">^</span><span class="er" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">\</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">circ,</span><span class="ch" style="color: #20794D;
+background-color: null;
+font-style: inherit;">\ \v</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">arphi=</span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">{</span>phi_deg<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:.0f}</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">^</span><span class="er" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">\</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">circ,</span><span class="ch" style="color: #20794D;
+background-color: null;
+font-style: inherit;">\ </span><span class="er" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">\</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">Theta=</span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">{</span>Theta_deg<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:.0f}</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">^</span><span class="er" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">\</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">circ</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">$</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"</span>,</span>
+<span id="cb1-160">                 fontsize<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">11</span>, y<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.98</span>)</span>
+<span id="cb1-161">    fig.tight_layout()</span>
+<span id="cb1-162">    <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">if</span> savepath:</span>
+<span id="cb1-163">        fig.savefig(savepath, dpi<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">150</span>, bbox_inches<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"tight"</span>)</span>
+<span id="cb1-164">    <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">return</span> fig</span>
+<span id="cb1-165"></span>
+<span id="cb1-166"></span>
+<span id="cb1-167"><span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">if</span> <span class="va" style="color: #111111;
+background-color: null;
+font-style: inherit;">__name__</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">==</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"__main__"</span>:</span>
+<span id="cb1-168">    fig <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> tidal_geometry_figure(savepath<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"tidal_geometry.png"</span>)</span>
+<span id="cb1-169">    plt.show()</span></code></pre></div></div>
+</details>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="https://basics2022.github.io/myblog/posts/tides/sections/tidal-forces-in-sun-earth-moon-model_files/figure-html/cell-2-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Description of the geometry:</strong></p>
+<ul>
+<li><img src="https://latex.codecogs.com/png.latex?%5Chat%7B%5Cmathbf%7Bz%7D%7D"> unit-length vector along the Earth spin axis</li>
+<li><img src="https://latex.codecogs.com/png.latex?%5Chat%7B%5Cmathbf%7Bx%7D%7D"> uint-length vector pointing towards the spring equinox <img src="https://latex.codecogs.com/png.latex?%5Cgamma">, intersection of the celestial equator plane and the ecliptic plane. The angle between these two plane is the obliquity <img src="https://latex.codecogs.com/png.latex?%5Cvarepsilon"></li>
+</ul>
+<p><strong>Celestial body.</strong> A celestial body (Moon or Sun) with a planar motion sits on the ecliptic plane, at ecliptic longitude <img src="https://latex.codecogs.com/png.latex?%5Clambda">, measured from the spring equinox <img src="https://latex.codecogs.com/png.latex?%5Cgamma"> and thus, using a right Cartesian reference frame with <img src="https://latex.codecogs.com/png.latex?%5C%7B%20%5Chat%7B%5Cmathbf%7Bx%7D%7D,%20%5Chat%7B%5Cmathbf%7By%7D%7D,%20%5Chat%7B%5Cmathbf%7Bz%7D%7D%20%5C%7D"> the unit-length vector pointing to it reads</p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Chat%7B%5Cmathbf%7Br%7D%7D%20=%20%5Ccos%20%5Clambda%20%5Chat%7B%5Cmathbf%7Bx%7D%7D%20+%20%5Csin%20%5Clambda%20%5Ccos%20%5Cvarepsilon%20%5C,%20%5Chat%7B%5Cmathbf%7By%7D%7D%20+%20%5Csin%20%5Clambda%20%5Csin%20%5Cvarepsilon%20%5C,%20%5Chat%7B%5Cmathbf%7Bz%7D%7D"></p>
+<p><strong>Point <img src="https://latex.codecogs.com/png.latex?%5Crm%20P">.</strong> A point <img src="https://latex.codecogs.com/png.latex?%5Crm%20P"> with latitude <img src="https://latex.codecogs.com/png.latex?%5Cvarphi"> and local sideral angle <img src="https://latex.codecogs.com/png.latex?%5CTheta"> - the angle from <img src="https://latex.codecogs.com/png.latex?%5Cgamma"> to the meridian through <img src="https://latex.codecogs.com/png.latex?%5Crm%20P">, i.e.&nbsp;the sum of Earth spin angle and the longitude of the point <img src="https://latex.codecogs.com/png.latex?%5Crm%20P"> - is identified by the unit-length vector from the center of the Earth</p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Chat%7B%5Cmathbf%7Bn%7D%7D%20=%20%5Ccos%20%5Cvarphi%20%5Ccos%20%5CTheta%20%5C,%20%5Chat%7B%5Cmathbf%7Bx%7D%7D%20+%20%5Ccos%20%5Cvarphi%20%5Csin%20%5CTheta%20%5C,%20%5Chat%7B%5Cmathbf%7By%7D%7D%20+%20%5Csin%20%5Cvarphi%20%5C,%20%5Chat%7B%5Cmathbf%7Bz%7D%7D"></p>
+<p>Thus,</p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Cbegin%7Baligned%7D%0A%20%20%5Chat%7B%5Cmathbf%7Bn%7D%7D%20%5Ccdot%20%5Chat%7B%5Cmathbf%7Br%7D%7D%0A%20%20&amp;%20=%20%5Ccos%20%5Clambda%20%5Ccos%20%5Cvarphi%20%5Ccos%20%5CTheta%20+%20%5Csin%20%5Clambda%20%5Ccos%20%5Cvarepsilon%20%5Ccos%20%5Cvarphi%20%5Csin%20%5CTheta%20+%20%5Csin%20%5Clambda%20%5Csin%20%5Cvarepsilon%20%5Csin%20%5Cvarphi%20=%20%5C%5C%0A%20%20&amp;%20=%20%5Ccos%20%5Cvarphi%20%5Ccos%20%5Clambda%20%5Ccos%20%5CTheta%20%5Cleft(%20%5Ccos%5E2%20%5Cfrac%7B%5Cvarepsilon%7D%7B2%7D%20+%20%5Csin%5E2%20%5Cfrac%7B%5Cvarepsilon%7D%7B2%7D%20%5Cright)%20+%20%5Ccos%20%5Cvarphi%20%5Csin%20%5Clambda%20%5Csin%20%5CTheta%20%5Cleft(%20%5Ccos%5E2%20%5Cfrac%7B%5Cvarepsilon%7D%7B2%7D%20-%20%5Csin%5E2%20%5Cfrac%7B%5Cvarepsilon%7D%7B2%7D%20%5Cright)%20+%20%5Csin%20%5Clambda%20%5Csin%20%5Cvarepsilon%20%5Csin%20%5Cvarphi%20=%20%5C%5C%0A%20%20&amp;%20=%20%5Ccos%20%5Cvarphi%20%5Cleft%5B%20%5Ccos%5E2%20%5Cfrac%7B%5Cvarepsilon%7D%7B2%7D%20%5Ccos(%20%5CTheta%20-%20%5Clambda%20)%20+%20%5Csin%5E2%20%5Cfrac%7B%5Cvarepsilon%7D%7B2%7D%20%5Ccos(%20%5CTheta%20+%20%5Clambda%20)%20%5Cright%5D%20+%20%5Csin%20%5Clambda%20%5Csin%20%5Cvarepsilon%20%5Csin%20%5Cvarphi%20=%20%5C%5C%0A%20%20&amp;%20=%20%5Ccos%5Cvarphi%5Cleft%5BC%5Ccos(%5CTheta-%5Clambda)+S%5Ccos(%5CTheta+%5Clambda)%5Cright%5D+%5Csin%5Cvarphi%5Csin%5Cvarepsilon%5Csin%5Clambda%20%20%5C%20.%0A%5Cend%7Baligned%7D"></p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Cbegin%7Baligned%7D%0A%20%20c%5E2%20-%20%5Cfrac%7B1%7D%7B3%7D%0A%20%20&amp;%20=%20%5CBig%5C%7B%20%5Ccos%5Cvarphi%5Cleft%5BC%5Ccos(%5CTheta-%5Clambda)+S%5Ccos(%5CTheta+%5Clambda)%5Cright%5D+%5Csin%5Cvarphi%5Csin%5Cvarepsilon%5Csin%5Clambda%20%5CBig%5C%7D%5E2%20-%20%5Cfrac%7B1%7D%7B3%7D%20=%20%5C%5C%0A%5Cend%7Baligned%7D"></p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Cbegin%7Baligned%7D%0A&amp;%20=%20%5Ccos%5E2%20%5Cvarphi%20%5Cleft%5B%20C%5E2%20%5Ccos%5E2%20(%5CTheta%20-%20%5Clambda)%20+%202%20C%20S%20%5Ccos(%5CTheta-%5Clambda)%20%5Ccos(%5CTheta+%5Clambda)%20+%20S%5E2%20%5Ccos%5E2(%5CTheta+%5Clambda)%20%5Cright%5D%20+%20%5C%5C%0A&amp;%20+%202%20%5Ccos%20%5Cvarphi%20%5Csin%20%5Cvarphi%20%5Cleft%5B%20C%5Ccos(%5CTheta-%5Clambda)+S%5Ccos(%5CTheta+%5Clambda)%20%5Cright%5D%20%5Csin%20%5Cvarepsilon%20%5Csin%20%5Clambda%20+%20%5C%5C%0A&amp;%20+%20%5Csin%5E2%20%5Cvarphi%20%5Csin%5E2%20%5Cvarepsilon%20%5Csin%5E2%20%5Clambda%20-%20%5Cfrac%7B1%7D%7B3%7D%20=%20%5C%5C%0A&amp;%20=%0A%5Cend%7Baligned%7D"></p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Cbegin%7Baligned%7D%0A&amp;%20=%20%7B%5Ccolor%7Bred%7D%20%5Ccos%5E2%20%5Cvarphi%20%5Cleft%5B%20%5Cfrac%7BC%5E2%7D%7B2%7D%20%5Cleft(%201%20+%20%5Ccos%202%20(%20%5CTheta%20-%20%5Clambda%20)%20%5Cright)%20+%202%20C%20S%20%5Cfrac%7B1%7D%7B2%7D%20%5Cleft(%20%5Ccos%202%20%5CTheta%20+%20%5Ccos%202%20%5Clambda%20%5Cright)%20+%20%5Cfrac%7BS%5E2%7D%7B2%7D%20%5Cleft(%201%20+%20%5Ccos%202(%5CTheta+%5Clambda)%20%5Cright)%20%5Cright%5D%7D%20+%20%5C%5C%0A&amp;%20+%20%7B%5Ccolor%7Bblue%7D%202%20%5Ccos%20%5Cvarphi%20%5Csin%20%5Cvarphi%20%5Cleft%5B%20C%5Ccos(%5CTheta-%5Clambda)+S%5Ccos(%5CTheta+%5Clambda)%20%5Cright%5D%20%5Csin%20%5Cvarepsilon%20%5Csin%20%5Clambda%20%7D%20+%20%5C%5C%0A&amp;%20+%20%5Csin%5E2%20%5Cvarphi%20%5Csin%5E2%20%5Cvarepsilon%20%5Csin%5E2%20%5Clambda%20-%20%5Cfrac%7B1%7D%7B3%7D%20=%20%5C%5C%0A&amp;%20=%0A%5Cend%7Baligned%7D"></p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Cbegin%7Baligned%7D%0A&amp;%202%20%5Ccos%20%5Cvarphi%20%5Csin%20%5Cvarphi%20%5Cleft%5B%20C%5Ccos(%5CTheta-%5Clambda)+S%5Ccos(%5CTheta+%5Clambda)%20%5Cright%5D%20%5Csin%20%5Cvarepsilon%20%5Csin%20%5Clambda%20=%20%5C%5C%0A&amp;%20=%20%5Csin%202%20%5Cvarphi%20%5Csin%20%5Cvarepsilon%20%5Cleft%5B%20C%20%5Ccos%20%5CTheta%20%5Ccos%20%5Clambda%20%5Csin%20%5Clambda%20+%20C%20%5Csin%20%5CTheta%20%5Csin%5E2%20%5Clambda%20+%20S%20%5Ccos%20%5CTheta%20%5Ccos%20%5Clambda%20%5Csin%20%5Clambda%20-%20S%20%5Csin%20%5CTheta%20%5Csin%5E2%20%5Clambda%20%5Cright%5D%20=%20%5C%5C%0A&amp;%20=%20%5Csin%202%20%5Cvarphi%20%5Csin%20%5Cvarepsilon%20%5Cleft%5B%20%7B%20%5Ccolor%7Bdarkcyan%7D%20C%20%5Ccos%20%5CTheta%20%5Cfrac%7B%5Csin%202%20%5Clambda%7D%7B2%7D%20%7D%20+%20%7B%20%5Ccolor%7Bmagenta%7D%20C%20%5Csin%20%5CTheta%20%20%5Cfrac%7B1%7D%7B2%7D%20%7D%20%5Cleft(%20%7B%5Ccolor%7Bmagenta%7D%201%20%7D%20%20%7B%20%5Ccolor%7Bdarkcyan%7D%20-%20%5Ccos%202%20%5Clambda%20%7D%20%5Cright)%20+%20%7B%20%5Ccolor%7Bdarkorange%7D%20S%20%5Ccos%20%5CTheta%20%20%5Cfrac%7B%5Csin%202%20%5Clambda%7D%7B2%7D%20%7D%20-%20%7B%20%5Ccolor%7Bmagenta%7D%20S%20%5Csin%20%5CTheta%20%5Cfrac%7B1%7D%7B2%7D%20%7D%20%5Cleft(%20%7B%20%5Ccolor%7Bmagenta%7D%201%20%7D%20-%20%7B%20%5Ccolor%7Bdarkorange%7D%20%5Ccos%202%20%5Clambda%20%7D%20%5Cright)%20%5Cright%5D%20=%20%5C%5C%0A&amp;%20=%20%5Csin%202%20%5Cvarphi%20%5Csin%20%5Cvarepsilon%20%5Cleft%5B%20%20%7B%5Ccolor%7Bmagenta%7D%20%5Cfrac%7BC%20-%20S%7D%7B2%7D%20%5Csin%20%5CTheta%20%7D%20-%20%7B%20%5Ccolor%7Bdarkcyan%7D%20%5Cfrac%7BC%7D%7B2%7D%20%5Csin%20(%20%5CTheta%20-%202%20%5Clambda%20)%20%7D%20+%20%7B%20%5Ccolor%7Bdarkorange%7D%20%5Cfrac%7BS%7D%7B2%7D%20%5Csin%20(%20%5CTheta%20+%202%20%5Clambda%20)%20%7D%20%5Cright%20%5D%20=%20%5C%5C%0A&amp;%20=%20%5Cfrac%7B1%7D%7B2%7D%20%5Csin%202%20%5Cvarphi%20%5Csin%20%5Cvarepsilon%20%5Cleft%5B%20%5Ccos%20%5Cvarepsilon%20%5Csin%20%5CTheta%20-%20C%20%5Csin%20(%20%5CTheta%20-%202%20%5Clambda%20)%20+%20S%20%5Csin%20(%20%5CTheta%20+%202%20%5Clambda%20)%20%5Cright%5D%20%5C%20.%0A%5Cend%7Baligned%7D"></p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Cbegin%7Baligned%7D%0A&amp;%20=%20%7B%5Ccolor%7Bred%7D%20%5Cfrac%7B1%7D%7B2%7D%20%5Ccos%5E2%20%5Cvarphi%20+%20CS%20%5Ccos%5E2%20%5Cvarphi%20%5Ccos%202%20%5Clambda%7D%20+%20%5Csin%5E2%20%5Cvarphi%20%5Csin%5E2%20%5Cvarepsilon%20%5Csin%5E2%20%5Clambda%20-%20%5Cfrac%7B1%7D%7B3%7D%20+%20%5C%5C%0A&amp;%20+%20%7B%20%5Ccolor%7Bblue%7D%20%5Cfrac%7B1%7D%7B2%7D%20%5Csin%202%20%5Cvarphi%20%5Csin%20%5Cvarepsilon%20%5Cleft%5B%20%5Ccos%20%5Cvarepsilon%20%5Csin%20%5CTheta%20-%20C%20%5Csin%20(%20%5CTheta%20-%202%20%5Clambda%20)%20+%20S%20%5Csin%20(%20%5CTheta%20+%202%20%5Clambda%20)%20%5Cright%5D%20%7D%20+%20%5C%5C%0A&amp;%20+%20%7B%5Ccolor%7Bred%7D%20%5Ccos%5E2%20%5Cvarphi%20%5Cleft%5B%20%5Cfrac%7BC%5E2%7D%7B2%7D%20%5Ccos%202%20(%5CTheta-%5Clambda)%20+%20CS%20%5Ccos2%20%5CTheta%20+%20%5Cfrac%7BS%5E2%7D%7B2%7D%20%5Ccos%202%20(%20%5CTheta%20+%20%5Clambda%20)%20%5Cright%5D%20%7D%0A%5Cend%7Baligned%7D"></p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Cbegin%7Baligned%7D%0A&amp;%20%5Cfrac%7B1%7D%7B2%7D%20%5Ccos%5E2%20%5Cvarphi%20+%20CS%20%5Ccos%5E2%20%5Cvarphi%20%5Ccos%202%20%5Clambda%20+%20%5Csin%5E2%20%5Cvarphi%20%5Csin%5E2%20%5Cvarepsilon%20%5Csin%5E2%20%5Clambda%20-%20%5Cfrac%7B1%7D%7B3%7D%0A=%20%5C%5C%0A&amp;%20=%20%5Cfrac%7B1%7D%7B2%7D%20%5Cleft(%201%20-%20%5Csin%5E2%20%5Cvarphi%20%5Cright)%20+%20%5Cfrac%7B%5Csin%5E2%20%5Cvarepsilon%7D%7B4%7D%20%5Cleft(%201%20-%20%5Csin%5E2%20%5Cvarphi%20%5Cright)%20%5Ccos%202%20%5Clambda%20+%20%5Csin%5E2%20%5Cvarphi%20%5Csin%5E2%20%5Cvarepsilon%20%5Cfrac%7B1%7D%7B2%7D%20%5Cleft(%201%20-%20%5Ccos%202%20%5Clambda%20%5Cright)%20-%20%5Cfrac%7B1%7D%7B3%7D%20=%20%5C%5C%0A&amp;%20=%20%5Ccos%202%20%5Clambda%20%5Cfrac%7B%5Csin%5E2%20%5Cvarepsilon%7D%7B2%7D%20%5Cfrac%7B1%20-%20%5Csin%5E2%20%5Cvarphi%20-%202%20%5Csin%5E2%20%5Cvarphi%7D%7B2%7D%20+%20%5Cfrac%7B1%7D%7B2%7D%20(%201%20-%20%5Csin%5E2%20%5Cvarphi%20)%20+%20%5Csin%5E2%20%5Cvarphi%20%5Cfrac%7B%5Csin%5E2%20%5Cvarepsilon%7D%7B2%7D%20-%20%5Cfrac%7B1%7D%7B3%7D%20=%20%5C%5C%0A&amp;%20=%20%5C%5C%0A%5Cend%7Baligned%7D"></p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Cbegin%7Baligned%7D%0A&amp;%20=%20%5Ccos%202%20%5Clambda%20%5Cfrac%7B%5Csin%5E2%20%5Cvarepsilon%7D%7B2%7D%20%5Cfrac%7B1%20-%20%5Csin%5E2%20%5Cvarphi%20-%202%20%5Csin%5E2%20%5Cvarphi%7D%7B2%7D%20+%20%5Cfrac%7B1%7D%7B2%7D%20(%201%20-%20%5Csin%5E2%20%5Cvarphi%20)%20+%20%5Cfrac%7B1%7D%7B2%7D%20%5Csin%5E2%20%5Cvarphi%20(%201%20-%20%5Ccos%5E2%20%5Cvarepsilon%20)%20-%20%5Cfrac%7B1%7D%7B3%7D%20=%20%5C%5C%0A&amp;%20=%20%5Ccos%202%20%5Clambda%20%5Cfrac%7B%5Csin%5E2%20%5Cvarepsilon%7D%7B2%7D%20%5Cfrac%7B1%20-%20%203%20%5Csin%5E2%20%5Cvarphi%7D%7B2%7D%20+%20%5Cfrac%7B1%7D%7B2%7D%20-%20%5Cfrac%7B1%7D%7B2%7D%20%5Csin%5E2%20%5Cvarphi%20+%20%5Cfrac%7B1%7D%7B2%7D%20%5Csin%5E2%20%5Cvarphi%20-%20%5Cfrac%7B1%7D%7B2%7D%20%5Csin%5E2%20%5Cvarphi%20%5Ccos%5E2%20%5Cvarepsilon%20%20-%20%5Cfrac%7B1%7D%7B3%7D%20=%20%5C%5C%0A&amp;%20=%20%5Ccos%202%20%5Clambda%20%5Cfrac%7B%5Csin%5E2%20%5Cvarepsilon%7D%7B2%7D%20%5Cfrac%7B1%20-%20%203%20%5Csin%5E2%20%5Cvarphi%7D%7B2%7D%20+%20%5Cfrac%7B1%7D%7B6%7D%20-%20%5Cfrac%7B1%7D%7B2%7D%20%5Csin%5E2%20%5Cvarphi%20%5Ccos%5E2%20%5Cvarepsilon%20=%20%5C%5C%0A&amp;%20=%20%5Ccos%202%20%5Clambda%20%5Cfrac%7B%5Csin%5E2%20%5Cvarepsilon%7D%7B2%7D%20%5Cfrac%7B1%20-%20%203%20%5Csin%5E2%20%5Cvarphi%7D%7B2%7D%20+%20%5Cfrac%7B1%7D%7B3%7D%20%5Cleft(%20%5Cfrac%7B1%20-%203%20%5Csin%5E2%20%5Cvarphi%20%5Ccos%5E2%20%5Cvarepsilon%7D%7B2%7D%20%5Cright)%20%5C%20.%0A%5Cend%7Baligned%7D"></p>
+<p><img src="https://latex.codecogs.com/png.latex?C%20S%20=%20%5Ccos%5E2%20%5Cfrac%7B%5Cvarepsilon%7D%7B2%7D%20%5Csin%5E2%20%5Cfrac%7B%5Cvarepsilon%7D%7B2%7D%20=%20%5Cleft(%20%5Cfrac%7B1%7D%7B2%7D%20%5Csin%20%5Cvarepsilon%20%5Cright)%5E2"></p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Ccos%202x%20=%20%5Ccos%5E2%20x%20-%20%5Csin%5E2%20x%20"></p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Ccos%5E2%20x%20=%20%5Cfrac%7B1%7D%7B2%7D%20%5Cleft(%201%20+%20%5Ccos%202%20x%20%5Cright)"></p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Csin%5E2%20x%20=%20%5Cfrac%7B1%7D%7B2%7D%20%5Cleft(%201%20-%20%5Ccos%202%20x%20%5Cright)"></p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Cbegin%7Baligned%7D%0A%20%20%5Ccos%20(x%20+%20y)%20%5Ccos%20(x-y)%0A%20%20&amp;%20=%20(%20%5Ccos%20x%20%5Ccos%20y%20-%20%5Csin%20x%20%5Csin%20y)%20(%20%5Ccos%20x%20%5Ccos%20y%20+%20%5Csin%20x%20%5Csin%20y%20)%20=%20%5C%5C%0A%20%20&amp;%20=%20%5Ccos%5E2%20x%20%5Ccos%5E2%20y%20-%20%5Csin%5E2%20x%20%5Csin%5E2%20y%20=%20%5C%5C%0A%20%20&amp;%20=%20%5Ccos%5E2%20x%20%5Ccos%5E2%20y%20+%20%5Ccos%5E2%20x%20%5Csin%5E2%20y%20-%20%5Ccos%5E2%20x%20%5Csin%5E2%20y%20-%20%5Csin%5E2%20x%20%5Csin%5E2%20y%20=%20%5C%5C%0A%20%20&amp;%20=%20%5Ccos%5E2%20x%20-%20%5Csin%5E2y%20=%20%5C%5C%0A%20%20&amp;%20=%20%5Cfrac%7B1%7D%7B2%7D%20%5Cleft(%201%20+%20%5Ccos%202%20x%20-%201%20+%20%5Ccos%202%20y%20%5Cright)%20=%20%5C%5C%0A%20%20&amp;%20=%20%5Cfrac%7B1%7D%7B2%7D%20%5Cleft(%20%5Ccos%202x%20+%20%5Ccos%202%20y%20%5Cright)%0A%5Cend%7Baligned%7D"></p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Ccos(%20x%20%5Cmp%20y%20)%20=%20%5Ccos%20x%20%5Ccos%20y%20%5Cpm%20%5Csin%20x%20%5Csin%20y"></p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Ccos(x%20+%20y%20)%20+%20%5Ccos(x-y)%20=%202%20%5Ccos%20x%20%5Ccos%20y%20"></p>
 <p>Let <img src="https://latex.codecogs.com/png.latex?%5Cvarphi"> be the latitude and <img src="https://latex.codecogs.com/png.latex?%5CTheta"> the local sidereal angle (spin plus longitude). A body on the ecliptic at longitude <img src="https://latex.codecogs.com/png.latex?%5Clambda"> has</p>
 <p><img src="https://latex.codecogs.com/png.latex?%5Chat%7B%5Cmathbf%20x%7D=(%5Ccos%5Clambda,%5C%20%5Csin%5Clambda%5Ccos%5Cvarepsilon,%5C%20%5Csin%5Clambda%5Csin%5Cvarepsilon)."></p>
 <p>Define <img src="https://latex.codecogs.com/png.latex?C=%5Ccos%5E2%5Cfrac%7B%5Cvarepsilon%7D%7B2%7D"> and <img src="https://latex.codecogs.com/png.latex?S=%5Csin%5E2%5Cfrac%7B%5Cvarepsilon%7D%7B2%7D">. Then</p>
-<p><img src="https://latex.codecogs.com/png.latex?c=%5Ccos%5Cvarphi%5Cleft%5BC%5Ccos(%5CTheta-%5Clambda)+S%5Ccos(%5CTheta+%5Clambda)%5Cright%5D+%5Csin%5Cvarphi%5Csin%5Cvarepsilon%5Csin%5Clambda%20."></p>
+<p><img src="https://latex.codecogs.com/png.latex?c=%5Ccos%5Cvarphi%5Cleft%5BC%5Ccos(%5CTheta-%5Clambda)+S%5Ccos(%5CTheta+%5Clambda)%5Cright%5D+%5Csin%5Cvarphi%5Csin%5Cvarepsilon%5Csin%5Clambda%20%5C%20."></p>
 <p>Squaring and using product-to-sum identities splits <img src="https://latex.codecogs.com/png.latex?c%5E2-%5Cfrac13"> cleanly by species:</p>
 <p><img src="https://latex.codecogs.com/png.latex?c%5E2-%5Ctfrac13=%5Cunderbrace%7B-%5Ctfrac13P_2(%5Csin%5Cvarphi)P_2(%5Ccos%5Cvarepsilon)-%5Ctfrac%7B%5Csin%5E2%5Cvarepsilon%7D%7B2%7DP_2(%5Csin%5Cvarphi)%5Ccos2%5Clambda%7D_%7B%5Ctext%7Blong%20period%7D%7D"> <img src="https://latex.codecogs.com/png.latex?+%5C%20%5Cunderbrace%7B%5Ctfrac12%5Csin2%5Cvarphi%5Csin%5Cvarepsilon%5Cleft%5B%5Ccos%5Cvarepsilon%5Csin%5CTheta-C%5Csin(%5CTheta-2%5Clambda)+S%5Csin(%5CTheta+2%5Clambda)%5Cright%5D%7D_%7B%5Ctext%7Bdiurnal%7D%7D"> <img src="https://latex.codecogs.com/png.latex?+%5C%20%5Cunderbrace%7B%5Ccos%5E2%5Cvarphi%5Cleft%5B%5Ctfrac%7BC%5E2%7D%7B2%7D%5Ccos2(%5CTheta-%5Clambda)+CS%5Ccos2%5CTheta+%5Ctfrac%7BS%5E2%7D%7B2%7D%5Ccos2(%5CTheta+%5Clambda)%5Cright%5D%7D_%7B%5Ctext%7Bsemidiurnal%7D%7D"></p>
 <p>Here <img src="https://latex.codecogs.com/png.latex?P_2(x)=%5Cfrac%7B3x%5E2-1%7D%7B2%7D">, and <img src="https://latex.codecogs.com/png.latex?%5Clambda=%5Clambda_M"> or <img src="https://latex.codecogs.com/png.latex?%5Clambda_S"> (mean longitudes <img src="https://latex.codecogs.com/png.latex?s"> and <img src="https://latex.codecogs.com/png.latex?h"> for circular orbits).</p>
@@ -16944,7 +18948,7 @@ Summary
 
 </tr>
 
-<tr data-index="4" data-categories="dGhyZWUtYm9keSUyMHByb2JsZW0lMkNjbGFzc2ljYWwlMjBtZWNoYW5pY3MlMkNjZWxlc3RpYWwlMjBtZWNoYW5pY3MlMkNncmF2aXRhdGlvbg==" data-listing-date-sort="1796943600000" data-listing-file-modified-sort="1797236018267" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1362" data-listing-title-sort="Tidal force in a simplified Sun-Earth-Moon system" data-listing-filename-sort="tidal-forces-in-sun-earth-moon-model.ipynb">
+<tr data-index="4" data-categories="dGhyZWUtYm9keSUyMHByb2JsZW0lMkNjbGFzc2ljYWwlMjBtZWNoYW5pY3MlMkNjZWxlc3RpYWwlMjBtZWNoYW5pY3MlMkNncmF2aXRhdGlvbg==" data-listing-date-sort="1796943600000" data-listing-file-modified-sort="1797256282137" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="13" data-listing-word-count-sort="2462" data-listing-title-sort="Tidal force in a simplified Sun-Earth-Moon system" data-listing-filename-sort="tidal-forces-in-sun-earth-moon-model.ipynb">
 <td>
 <span class="listing-section">5</span>
 </td>
