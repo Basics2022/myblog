@@ -389,11 +389,38 @@ window.Quarto = {
 
 <p><strong>todo</strong> Introduction</p>
 <p>The hierarchical model with two circular orbits in the same plane seems to be able to show the origin of the main tidal force contributions, except for the term <span class="math inline">\(\rm N_2\)</span> due to the eccentricity of the elliptical orbit of the Moon.</p>
-<p><strong>1. Exact equations.</strong> Take an inertial frame and let <span class="math inline">\(\mathbf f(\mathbf x)=\mathbf x/|\mathbf x|^3\)</span>. The three point-mass equations are the ones in your notebook:</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Exact equations of motion
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Take an inertial frame and let <span class="math inline">\(\mathbf f(\mathbf x)=\mathbf x/|\mathbf x|^3\)</span>. The three point-mass equations are the ones in your notebook:</p>
 <p><span class="math display">\[\ddot{\mathbf r}_E=-GM_S\,\mathbf f(\mathbf r_E-\mathbf r_S)+Gm_M\,\mathbf f(\mathbf r_M-\mathbf r_E),\]</span> <span class="math display">\[\ddot{\mathbf r}_M=-GM_S\,\mathbf f(\mathbf r_M-\mathbf r_S)-Gm_E\,\mathbf f(\mathbf r_M-\mathbf r_E),\]</span> <span class="math display">\[\ddot{\mathbf r}_S=Gm_E\,\mathbf f(\mathbf r_E-\mathbf r_S)+Gm_M\,\mathbf f(\mathbf r_M-\mathbf r_S).\]</span></p>
 <p>Take P rigidly attached to the Earth, <span class="math inline">\(\mathbf r_P=\mathbf r_E+\boldsymbol\rho\)</span> with <span class="math inline">\(|\boldsymbol\rho|=r_0\)</span> (the Earth’s radius). The external gravitational acceleration at P, per unit mass, is</p>
 <p><span class="math display">\[\mathbf g(P)=-GM_S\,\mathbf f(\mathbf r_P-\mathbf r_S)-Gm_M\,\mathbf f(\mathbf r_P-\mathbf r_M).\]</span></p>
-<p><strong>2. Exact tidal acceleration.</strong> Go to the frame translating with the Earth’s centre, with origin at E and axes not rotating. The fictitious force is <span class="math inline">\(-\ddot{\mathbf r}_E\)</span>, and <span class="math inline">\(\ddot{\mathbf r}_E\)</span> is known exactly from the first equation above. Write <span class="math inline">\(\mathbf D_X=\mathbf r_X-\mathbf r_E\)</span> for the vector from the Earth’s centre to body X. Then</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Exact tidal acceleration
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Going to the frame translating with the Earth’s centre, with origin at E and axes not rotating, the fictitious force is <span class="math inline">\(-\ddot{\mathbf r}_E\)</span>, and <span class="math inline">\(\ddot{\mathbf r}_E\)</span> is known exactly from the first equation above. Write <span class="math inline">\(\mathbf D_X=\mathbf r_X-\mathbf r_E\)</span> for the vector from the Earth’s centre to body X. Then</p>
 <p><span class="math display">\[\begin{aligned}
   \mathbf g_{\rm tidal}(P)
   &amp; = \mathbf g(P)-\ddot{\mathbf r}_E = \\
@@ -406,19 +433,73 @@ window.Quarto = {
 $$\boxed{\ \mathbf g_{\rm tidal}(P)=\mathbf g(P)-\ddot{\mathbf r}_E=\sum_{X=M,S}GM_X\Big[\mathbf f(\mathbf D_X-\boldsymbol\rho)-\mathbf f(\mathbf D_X)\Big]\ }$$
 -->
 <p>(with <span class="math inline">\(M_X\to m_M\)</span> for the Moon). This is exact for point masses and a rigid Earth, and it needs only <span class="math inline">\(\mathbf D_M(t)\)</span> and <span class="math inline">\(\mathbf D_S(t)\)</span>. Neither the barycentre <span class="math inline">\(\mathbf r_c\)</span> nor <span class="math inline">\(\mathbf R\)</span> appears yet.</p>
-<p><strong>3. Polynomial expansion in <span class="math inline">\(\rho/D\)</span>.</strong> Expand about <span class="math inline">\(\mathbf D\)</span> in powers of <span class="math inline">\(\boldsymbol\rho\)</span>:</p>
+<p><strong>Reamrk.</strong> The celestical mechanics enters the didal forces throguh the expressions of <span class="math inline">\(\mathbf{D}_X(t)\)</span>.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Polynomial expansion in <span class="math inline">\(\rho/D_X\)</span>
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Expand about <span class="math inline">\(\mathbf D\)</span> in powers of <span class="math inline">\(\boldsymbol\rho\)</span>:</p>
 <p><span class="math display">\[\mathbf f(\mathbf D-\boldsymbol\rho)=\mathbf f(\mathbf D)-\rho_i\partial_i\mathbf f+\tfrac12\rho_i\rho_j\partial_{ij}\mathbf f-\dots\]</span></p>
 <p>The zeroth-order terms cancel identically between the two brackets. This cancellation is the fictitious force doing its job, which is the reason for working in the Earth-centred frame. The next two orders, using your derivatives of <span class="math inline">\(\mathbf f\)</span>, are:</p>
 <p><span class="math display">\[\mathbf g_X=\underbrace{\frac{GM_X}{D^3}\Big[3(\boldsymbol\rho\cdot\hat{\mathbf D})\hat{\mathbf D}-\boldsymbol\rho\Big]}_{\text{quadrupole, }\sim GM_X\rho/D^3}+\underbrace{\frac{3GM_X\rho^2}{2D^4}\Big[5(\hat{\boldsymbol\rho}\cdot\hat{\mathbf D})^2\hat{\mathbf D}-2(\hat{\boldsymbol\rho}\cdot\hat{\mathbf D})\hat{\boldsymbol\rho}-\hat{\mathbf D}\Big]}_{\text{octupole, }\sim GM_X\rho^2/D^4}+\mathcal O\!\left(\tfrac{\rho^3}{D^5}\right).\]</span></p>
 <p>The expansion parameters are <span class="math inline">\(\rho/D_M\simeq1.7\cdot10^{-2}\)</span> and <span class="math inline">\(\rho/D_S\simeq4\cdot10^{-5}\)</span>. The lunar octupole is therefore a few percent of the lunar quadrupole, and the solar octupole is utterly negligible.</p>
-<p><strong>4. Where the celestial mechanics enters.</strong> So far, no orbital model has been used. We now need <span class="math inline">\(\mathbf D_M(t)\)</span> and <span class="math inline">\(\mathbf D_S(t)\)</span> from the hierarchical model, using the relations in your notebook:</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Where the celestial mechanics enters
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>So far, no orbital model has been used. We now need <span class="math inline">\(\mathbf D_M(t)\)</span> and <span class="math inline">\(\mathbf D_S(t)\)</span> from the hierarchical model, using the relations in your notebook:</p>
 <ul>
 <li>Moon: <span class="math inline">\(\mathbf D_M=\mathbf r\)</span>, the relative vector. At zeroth order it obeys <span class="math inline">\(\ddot{\mathbf r}=-Gm_{EM}\mathbf r/|\mathbf r|^3\)</span>, a Kepler ellipse.</li>
 <li>Sun: <span class="math inline">\(\mathbf D_S=-\mathbf d_E=-\mathbf{r}_c+\frac{m_M}{m_{EM}}\mathbf r\)</span>, with <span class="math inline">\(\mathbf{r}_c\)</span> on a Kepler ellipse around the Sun.</li>
 </ul>
+<p>Using the definition <span class="math inline">\(\mathbf{D}_s = - \mathbf{r}_c + \frac{m_M}{m_{EM}} \mathbf{r}\)</span>, the Sun quadrupole term</p>
+<p><span class="math display">\[GM_S \left[ \frac{ 3 ( \boldsymbol{\rho} \cdot \mathbf{D}_S ) \mathbf{D}_S }{|\mathbf{D}_S|^5} - \frac{\boldsymbol\rho}{|\mathbf{D}_S|^3} \right]\]</span></p>
+<p>can be further expanded in series, meant for “small” <span class="math inline">\(\tfrac{\mathbf{r}}{\mathbf{r}_c}\)</span>, as</p>
+<p><span class="math display">\[GM_S \left[ \frac{ 3 ( \boldsymbol{\rho} \cdot \mathbf{r}_c ) \mathbf{r}_c }{|\mathbf{r}_c|^5} - \frac{\boldsymbol\rho}{|\mathbf{r}_c|^3} \right] + \]</span></p>
+<p>with a leading term <span class="math inline">\(\mathcal{O}\left( \tfrac{1}{r_c^2} \tfrac{\rho}{r_c} \right)\)</span>, and the higher-order terms <span class="math inline">\(\mathcal{O}\left(  \tfrac{1}{r_c^2} \left( \tfrac{\rho}{r_c}\right)^n \right)\)</span></p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Old version, w/ some estimation of orders of magnitudes
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
 <p>The second line is where the <span class="math inline">\(R_0\)</span> term lives. In the exact tide it does not appear as a uniform force. It only shifts the Sun’s apparent position as seen from E, compared with <span class="math inline">\(-\mathbf{r}_c\)</span>:</p>
 <p><span class="math display">\[\frac{R_0}{|\mathbf{r}_c|}\simeq\frac{4.7\cdot10^{6}}{1.5\cdot10^{11}}\simeq3\cdot10^{-5}\quad(\text{about }6''\text{ in direction}).\]</span></p>
 <p>The solar tide is quadratic in the direction, so this changes it by about <span class="math inline">\(10^{-4}\)</span> of itself, monthly. That is roughly <span class="math inline">\(10^{-11}\ \mathrm{m/s^2}\)</span> in absolute terms, which is negligible against the main constituents.</p>
+</div>
+</div>
+</div>
 <p><strong>todo</strong> <em>Uncomment</em> <!--
 $$\begin{aligned}
   \mathbf{g}_{\rm tidal}(P)
@@ -432,30 +513,37 @@ $$\begin{aligned}
 --></p>
 <section id="tidal-forces-from-the-moon-and-the-sun" class="level2" data-number="1">
 <h2 data-number="1" class="anchored" data-anchor-id="tidal-forces-from-the-moon-and-the-sun"><span class="header-section-number">1</span> Tidal forces from the Moon and the Sun</h2>
-<p><strong>Link</strong> <em>to Earth-Moon-Sun system post</em></p>
-<p>Removing the net-zero sum correction terms <span class="math inline">\(\boldsymbol\delta\)</span>, at first order the tidal forces are</p>
 <p><strong>Moon tidal force.</strong></p>
 <p><span class="math display">\[\begin{aligned}
   \mathbf{g}_{\rm tidal, Moon}
-  = - \frac{G m_M R_E}{r_{EM}^3} \left( \hat{\mathbf{R}} - 3 \left( \hat{\mathbf{R}} \cdot \hat{\mathbf{r}}_0 \right) \hat{\mathbf{r}}_0 \right)
+  = \frac{3 G m_M R_E}{r_{EM}^3} \left( \left( \hat{\mathbf{R}} \cdot \hat{\mathbf{r}} \right) \hat{\mathbf{r}}-  \frac{1}{3} \hat{\mathbf{R}}  \right)
 \end{aligned}\]</span></p>
 <p><strong>Sun tidal force.</strong></p>
 <p><span class="math display">\[\begin{aligned}
   \mathbf{g}_{\rm tidal, Sun}
-  &amp; = - \frac{G M_S R_E}{r_{c}^3} \left( \hat{\mathbf{R}} - 3 \left( \hat{\mathbf{R}} \cdot \hat{\mathbf{r}}_c \right) \hat{\mathbf{r}}_c \right)
+  &amp; = \frac{3 G M_S R_E}{r_{c}^3} \left( \left( \hat{\mathbf{R}} \cdot \hat{\mathbf{r}}_c \right) \hat{\mathbf{r}}_c - \frac{1}{3} \mathbf{R} \right)
 \end{aligned}\]</span></p>
-<section id="comparison-of-the-amplitudes-of-moon-and-sun-contributions" class="level3" data-number="1.1">
-<h3 data-number="1.1" class="anchored" data-anchor-id="comparison-of-the-amplitudes-of-moon-and-sun-contributions"><span class="header-section-number">1.1</span> Comparison of the amplitudes of Moon and Sun contributions</h3>
-<p>These two contributions can be formally written as</p>
-<p><span class="math display">\[\mathbf{g}_{\rm tidal, X} = \underbrace{\frac{3 G M_X R_E}{r^3_X}}_{=: g_X} \left( ( \hat{\mathbf{r}}_X \cdot \hat{\mathbf{R}} ) \hat{\mathbf{r}}_X - \frac{1}{3} \hat{\mathbf{R}} \right)\]</span></p>
-<p>so that the ratio of the factors modulating the contribution from the Sun and the Moon reads (<strong>todo</strong> <em>check these numbers</em>)</p>
+<!--
+### Comparison of the amplitudes of Moon and Sun contributions
+
+These two contributions can be formally written as
+
+$$\mathbf{g}_{\rm tidal, X} = \underbrace{\frac{3 G M_X R_E}{r^3_X}}_{=: g_X} \left( ( \hat{\mathbf{r}}_X \cdot \hat{\mathbf{R}} ) \hat{\mathbf{r}}_X - \frac{1}{3} \hat{\mathbf{R}} \right)$$
+
+so that 
+-->
+<p>The ratio of the factors modulating the contribution from the Sun and the Moon reads (<strong>todo</strong> <em>check these numbers</em>)</p>
 <p><span class="math display">\[\frac{g_S}{g_M} = \frac{7.58 \cdot 10^{-7} \, {\rm m/s^2}}{1.65 \cdot 10^{-6} \, {\rm m/s^2}} = 0.459\]</span></p>
-</section>
-<section id="normal-component-of-the-tidal-force" class="level3" data-number="1.2">
-<h3 data-number="1.2" class="anchored" data-anchor-id="normal-component-of-the-tidal-force"><span class="header-section-number">1.2</span> Normal component of the tidal force</h3>
+<p>so that the radial components (projection <span class="math inline">\(\hat{\mathbf{R}} \cdot\)</span>) of the tidal forces reads</p>
 <p><span class="math display">\[g_{\rm tidal, X, r} = \underbrace{\frac{3 G M_X R_E}{r^3_X}}_{=: g_X} \left( ( \hat{\mathbf{r}}_X \cdot \hat{\mathbf{R}} )^2 - \frac{1}{3} \right)\]</span></p>
-<p>and define <span class="math inline">\(c = \hat{\mathbf{r}}_X \cdot \hat{\mathbf{R}}\)</span>.</p>
-</section>
+<p>with <span class="math inline">\(c := \hat{\mathbf{r}}_X \cdot \hat{\mathbf{R}}\)</span>.</p>
+<!--
+### Normal component of the tidal force
+
+$$g_{\rm tidal, X, r} = \underbrace{\frac{3 G M_X R_E}{r^3_X}}_{=: g_X} \left( ( \hat{\mathbf{r}}_X \cdot \hat{\mathbf{R}} )^2 - \frac{1}{3} \right)$$
+
+and define $c = \hat{\mathbf{r}}_X \cdot \hat{\mathbf{R}}$.
+-->
 </section>
 <section id="geometry-along-the-orbits" class="level2" data-number="2">
 <h2 data-number="2" class="anchored" data-anchor-id="geometry-along-the-orbits"><span class="header-section-number">2</span> Geometry along the orbits</h2>
